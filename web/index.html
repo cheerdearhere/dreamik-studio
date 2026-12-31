@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dreamik Studio — 웹·앱 서비스 허브 & 기술 포트폴리오</title>
+    <meta
+      name="description"
+      content="dreamik이 직접 설계하고 운영하는 웹·앱 서비스(Couple Hub, Disciple, 그림일기, ZENCLUB v1) 소개, 접근 방법, 기술 스택, 사용 문서를 한곳에서 확인하세요."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dreamik Studio — 웹·앱 서비스 허브" />
+    <meta
+      property="og:description"
+      content="Couple Hub · Disciple · 그림일기 · ZENCLUB v1 공식 소개, 설치 가이드, 기술 스택 및 약관 허브"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('dreamik:theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body class="bg-[#faf9f7] text-stone-900 antialiased selection:bg-stone-900 selection:text-white dark:bg-stone-950 dark:text-stone-100 dark:selection:bg-stone-100 dark:selection:text-stone-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

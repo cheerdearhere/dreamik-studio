@@ -1,0 +1,88 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { AppRoutes } from '../App';
+import {
+  DEVELOPING_PROJECTS,
+  LIVE_PROJECTS,
+  PLANNED_PROJECTS,
+} from '../data/projects';
+import { siteConfig } from '../data/siteConfig';
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>
+  );
+}
+
+describe('Dreamik Studio Public Portal', () => {
+  beforeEach(() => {
+    document.documentElement.classList.remove('dark');
+    localStorage.clear();
+  });
+
+  it('renders Home with 4 live projects and name-only developing/planned items', () => {
+    renderAt('/');
+    expect(screen.getAllByText('Dreamik Studio').length).toBeGreaterThan(0);
+    for (const p of LIVE_PROJECTS) {
+      expect(screen.getByText(p.name)).toBeInTheDocument();
+    }
+    for (const p of DEVELOPING_PROJECTS) {
+      expect(screen.getByText(p.name)).toBeInTheDocument();
+    }
+    for (const p of PLANNED_PROJECTS) {
+      expect(screen.getByText(p.name)).toBeInTheDocument();
+    }
+  });
+
+  it('toggles dark mode from the top-right header button and persists preference', () => {
+    renderAt('/');
+    const toggleBtn = screen.getByRole('button', { name: '다크 모드로 전환' });
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+
+    fireEvent.click(toggleBtn);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('dreamik:theme')).toBe('dark');
+
+    const lightBtn = screen.getByRole('button', { name: '라이트 모드로 전환' });
+    fireEvent.click(lightBtn);
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('dreamik:theme')).toBe('light');
+  });
+
+  it('merges Docs/FAQ/Policy cleanly into Apps and AppDetail', () => {
+    const { unmount } = renderAt('/apps');
+    expect(screen.getByText('운영 중인 앱 · 사용 가이드')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '자주 묻는 질문 (FAQ)' })).toBeInTheDocument();
+    unmount();
+
+    renderAt('/apps/grim-ilgi');
+    expect(screen.getByRole('heading', { name: '그림일기 (Grim-Ilgi)' })).toBeInTheDocument();
+    expect(screen.getByText('그림일기 (Grim-Ilgi) 사용 가이드')).toBeInTheDocument();
+  });
+
+  it('renders detailed Tech Stack page with patterns and troubleshooting highlights', () => {
+    renderAt('/stack');
+    expect(screen.getByText('사용된 기술 스택 상세 설명')).toBeInTheDocument();
+    expect(screen.getByText('서비스 성격별 3가지 운영 아키텍처 패턴')).toBeInTheDocument();
+    expect(screen.getByText('실전 문제 해결 & 엔지니어링 표준')).toBeInTheDocument();
+  });
+
+  it('renders Profile with dreamik handle and support email', () => {
+    renderAt('/profile');
+    expect(screen.getByRole('heading', { name: 'dreamik' })).toBeInTheDocument();
+    expect(screen.getAllByText(siteConfig.contactEmail).length).toBeGreaterThan(0);
+  });
+
+  it('renders Privacy Policy and Terms of Service for studio and individual apps', () => {
+    const { unmount } = renderAt('/terms');
+    expect(screen.getByRole('heading', { name: 'Dreamik Studio 서비스 이용약관' })).toBeInTheDocument();
+    expect(screen.getByText('제1조 (목적)')).toBeInTheDocument();
+    unmount();
+
+    renderAt('/apps/disciple/privacy');
+    expect(screen.getByRole('heading', { name: 'Disciple 개인정보처리방침' })).toBeInTheDocument();
+  });
+});

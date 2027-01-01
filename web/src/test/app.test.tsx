@@ -37,19 +37,35 @@ describe('Dreamik Studio Public Portal', () => {
     }
   });
 
-  it('toggles dark mode from the top-right header button and persists preference', () => {
-    renderAt('/');
-    const toggleBtn = screen.getByRole('button', { name: '다크 모드로 전환' });
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
+  it('defaults to light mode regardless of OS dark preference, then toggles and persists', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(prefers-color-scheme: dark)',
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
 
-    fireEvent.click(toggleBtn);
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem('dreamik:theme')).toBe('dark');
+    try {
+      renderAt('/');
+      const toggleBtn = screen.getByRole('button', { name: '다크 모드로 전환' });
+      expect(document.documentElement.classList.contains('dark')).toBe(false);
 
-    const lightBtn = screen.getByRole('button', { name: '라이트 모드로 전환' });
-    fireEvent.click(lightBtn);
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(localStorage.getItem('dreamik:theme')).toBe('light');
+      fireEvent.click(toggleBtn);
+      expect(document.documentElement.classList.contains('dark')).toBe(true);
+      expect(localStorage.getItem('dreamik:theme')).toBe('dark');
+
+      const lightBtn = screen.getByRole('button', { name: '라이트 모드로 전환' });
+      fireEvent.click(lightBtn);
+      expect(document.documentElement.classList.contains('dark')).toBe(false);
+      expect(localStorage.getItem('dreamik:theme')).toBe('light');
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 
   it('merges Docs/FAQ/Policy cleanly into Apps and AppDetail', () => {

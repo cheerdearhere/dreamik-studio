@@ -7,7 +7,7 @@
 ## 1. GitHub Private 저장소 생성 & 푸시
 
 1. GitHub에 `cheerdearhere/dreamik-studio` (Private) 저장소를 생성하고 로컬 코드를 푸시합니다.
-2. `web/src/data/siteConfig.ts`에서 구매한 커스텀 도메인(예: `https://dreamik.kr`)과 공개 연락 이메일을 업데이트합니다.
+2. `web/src/data/siteConfig.ts`에서 구매한 커스텀 도메인(`https://dreamik.dev`)과 공개 연락 이메일(`dream-ik89@naver.com`)을 업데이트합니다.
 
 ---
 
@@ -28,16 +28,15 @@
 
 ## 3. 커스텀 도메인 연결 (옵션 B)
 
-1. 도메인 등록기관(Cloudflare Registrar `.com` 추천 또는 국내 `.kr` 등록기관)에서 원하는 도메인 구매 (예: `dreamik.kr` 또는 `dreamik.dev`).
-2. Cloudflare Dashboard → **Websites → Add a site**로 도메인을 등록하고, 도메인 구매처의 네임서버(NS)를 Cloudflare 네임서버 2개로 변경합니다. *(Cloudflare Registrar에서 직접 구매 시 자동 완료)*
-3. **Workers & Pages → `dreamik-studio` → Custom domains → Set up a custom domain**:
-   - 루트 도메인(`dreamik.kr`) 및 `www.dreamik.kr` 추가 → SSL 인증서(HTTPS) 자동 발급.
-4. **(선택) 각 운영 앱 서브도메인 통일**:
-   - `couple.dreamik.kr` → Cloud Run `couple-hub` 커스텀 도메인 매핑
-   - `disciple.dreamik.kr` → Cloud Run `disciple` 커스텀 도메인 매핑
-   - `diary.dreamik.kr` → Firebase Hosting / Cloudflare Pages `grim-ilgi` 매핑
-   - `zenclub.dreamik.kr` → Vercel `zenclub-v1` 매핑
-   - *(서브도메인 연결 시 Google/Kakao/Naver OAuth 콘솔의 리디렉션 URI·자바스크립트 원본에도 새 도메인 추가 필수)*
+1. 도메인 등록기관(Cloudflare Registrar)에서 `dreamik.dev` 도메인을 구매·연결합니다.
+2. Cloudflare Dashboard → **Workers & Pages → `dreamik-studio` → Custom domains → Set up a custom domain**:
+   - 루트 도메인(`dreamik.dev`) 추가 → SSL 인증서(HTTPS) 자동 발급.
+3. **각 운영 앱 서브도메인 통일 (적용 완료)**:
+   - `couple.dreamik.dev` → Cloud Run 도쿄(`asia-northeast1`) `couple-hub` 커스텀 도메인 매핑
+   - `disciple.dreamik.dev` → Cloud Run 도쿄(`asia-northeast1`) `disciple` 커스텀 도메인 매핑
+   - `diary.dreamik.dev` → Firebase Hosting `grim-ilgi` 커스텀 도메인 매핑
+   - `zenclub.dreamik.dev` → Vercel `zenclub-v1` 커스텀 도메인 매핑
+   - *(서브도메인 연결 시 Google/Kakao/Naver OAuth 콘솔의 리디렉션 URI·자바스크립트 원본 및 Render CORS에도 새 도메인 추가 필수)*
 
 ---
 

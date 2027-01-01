@@ -137,8 +137,8 @@ export const STACK_GROUPS: StackGroup[] = [
       '1인 개발자가 여러 실서비스를 요금 폭탄 걱정 없이 운영할 수 있도록 서버리스·엣지·자동 정리 정책을 표준화했습니다.',
     items: [
       {
-        name: 'Google Cloud Run (서울) & 단일 Docker 빌드',
-        versionOrSpec: 'asia-northeast3 · min=0 / max=2 · Startup CPU Boost · Artifact Cleanup(1개)',
+        name: 'Google Cloud Run (도쿄) & 단일 Docker 빌드',
+        versionOrSpec: 'asia-northeast1 · 커스텀 도메인 매핑 · min=0 / max=2 · Startup CPU Boost',
         role: '프론트+백엔드 단일 컨테이너 무중단 배포 및 GitHub 정기 배치 배포',
         whyChosen:
           'React dist를 Spring Boot JAR에 통합해 단일 HTTPS 주소(CORS 0)로 서빙하고, Artifact Registry 최신 1개 유지·취약점 스캔 OFF·예산 알림으로 고정비를 0원대로 방어합니다.',

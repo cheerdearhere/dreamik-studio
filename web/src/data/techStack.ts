@@ -87,11 +87,11 @@ export const STACK_GROUPS: StackGroup[] = [
         usedIn: ['Couple Hub', 'Disciple', '그림일기', 'ZENCLUB v1'],
       },
       {
-        name: 'TanStack Query · Zustand · 차트 · 클라이언트 PDF',
+        name: 'TanStack Query · Zustand · 차트 · 클라이언트 PNG/PDF',
         versionOrSpec: 'Recharts · Chart.js · html2canvas-pro · jsPDF · 8개국어 i18n(RTL)',
-        role: '서버 상태 캐싱, 가계부/매출 통계 시각화, 브라우저 직접 A4 PDF 생성',
+        role: '서버 상태 캐싱, 가계부/매출 통계 시각화, 브라우저 직접 폴라로이드·A4·A2 포스터 PNG/PDF 생성',
         whyChosen:
-          '서버 부하 없이 브라우저에서 6개월 가계부 통계·관리자 KPI 차트·A4 그림일기 PDF를 즉시 생성해 서버 비용을 0원 수준으로 낮췄습니다.',
+          '서버 부하 없이 브라우저에서 6개월 가계부 통계·관리자 KPI 차트·그림일기 고화질 PNG(일간 폴라로이드·A2 연간 포스터) 및 PDF를 즉시 생성해 서버 비용을 0원 수준으로 낮췄습니다.',
         usedIn: ['Couple Hub', '그림일기', 'ZENCLUB v1'],
       },
     ],

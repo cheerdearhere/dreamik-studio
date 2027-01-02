@@ -69,8 +69,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
     summary:
       '연인·부부가 D-Day, 공동 할 일, 연간 12 버킷리스트, 카카오 장소 검색 캘린더, 하루 한 장 사진 앨범, 수입·지출 6개월 통계를 하나의 공간에서 나누는 웹(PWA) & Android 앱입니다.',
     accentColor: '#f43f5e',
-    badgeBg: 'bg-rose-50',
-    badgeText: 'text-rose-700',
+    badgeBg: 'bg-rose-50 dark:bg-rose-950/60',
+    badgeText: 'text-rose-700 dark:text-rose-300',
     liveUrl: 'https://couple.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4433c260931881deb556d9071fff07cd',
     platforms: ['Web (PWA)', 'Android (API 36)'],
@@ -150,8 +150,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
     summary:
       '여러 교회의 부서와 소그룹(목장·셀·교구·장 명칭 자유 설정)이 예배 공지, 주간 예배 출석·통계, 교회 교적부, 설교노트, 일일묵상, 기도제목, 모임 일정을 안전하게 나누는 웹(PWA) & Android 앱입니다.',
     accentColor: '#18181b',
-    badgeBg: 'bg-zinc-100',
-    badgeText: 'text-zinc-800',
+    badgeBg: 'bg-zinc-100 dark:bg-zinc-800',
+    badgeText: 'text-zinc-800 dark:text-zinc-200',
     liveUrl: 'https://disciple.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4433c260931881c7be64c34a08bb7874',
     platforms: ['Web (PWA)', 'iPad · Desktop', 'Android (API 36)'],
@@ -228,10 +228,10 @@ export const LIVE_PROJECTS: LiveProject[] = [
     status: 'live',
     category: '기록 · 감성 다이어리 PWA',
     summary:
-      '개발자 서버에 데이터를 남기지 않고 본인 Google Drive에 안전하게 저장하는 무비용 감성 그림일기 웹·앱입니다. 주제별 멀티 사진첩 탭, 1:1 정사각형 달력, 365칸 연간 화첩, 일간 폴라로이드·A4 주간/월간·A2 대형 연간 포스터의 고화질 PNG·PDF 저장, 커스텀 배경색·8개 언어를 지원합니다.',
+      '개발자 서버에 데이터를 남기지 않고 본인 Google Drive에 안전하게 저장하는 무비용 감성 그림일기 웹·앱입니다. 주제별 멀티 사진첩 탭, 1:1 정사각형 달력, 365칸 연간 화첩, 연도·월 빠른 이동, 사진첩별 A4 PDF 출력, 커스텀 배경색·8개 언어를 지원합니다.',
     accentColor: '#7c3aed',
-    badgeBg: 'bg-violet-50',
-    badgeText: 'text-violet-700',
+    badgeBg: 'bg-violet-50 dark:bg-violet-950/60',
+    badgeText: 'text-violet-700 dark:text-violet-300',
     liveUrl: 'https://diary.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4453c26093188135b91fddd8df9aa16c',
     platforms: ['Web (PWA)', 'Mobile · PC 설치 지원'],
@@ -239,26 +239,26 @@ export const LIVE_PROJECTS: LiveProject[] = [
     pricingDetail: '서버 보관 비용 0원 구조(본인 Google Drive 저장) · 완전 무료',
     oauthSummary: 'Google Identity Services + Google Drive 앱 전용 공간(drive.appdata)만 접근',
     highlights: [
-      '개인 Google Drive(appDataFolder v2) + 로컬 스냅샷·IndexedDB 캐시 영구 로그인 유지 & 멀티 사진첩 탭(삭제 확인 팝업)',
-      '주간 7일 펼침 · 월간 1:1 정사각형 달력/앨범 · 연간 365칸 화첩 & 기록된 연도만 표시하는 빠른 이동 드롭다운',
-      '일간(폴라로이드 카드) · 주간/월간(A4) · 연간(A2 2960×4186 고화질 포스터) PNG 이미지 & PDF 즉시 저장',
-      '모바일 1줄 앱 바·프로필 드롭다운·하단 FAB·종료 컨펌, 무료 한글 폰트 8종, 커스텀 배경색, 8개 국어(RTL 포함)',
+      '개인 Google Drive(appDataFolder v2) + IndexedDB 저장 & 주제별 멀티 사진첩 탭(독립 달력·자동 이관)',
+      '주간 7일 펼침 · 월간 1:1 정사각형 달력/그림 앨범 · 연간 365칸 화첩 & 헤더 연도·월 빠른 이동 드롭다운',
+      '주간·월간·연간 양식별 A4 PDF 실시간 미리보기 및 사진첩 이름 자동 반영 원클릭 다운로드',
+      '무료 한글 손글씨 폰트 8종, 7종 감성 테마·전체 배경색 연동·커스텀 배경색 HEX 피커, 8개 국어(아랍어 RTL 포함)',
     ],
     guideSections: [
       {
-        heading: '개인 Google Drive 영구 로그인 & 멀티 사진첩',
+        heading: '개인 Google Drive 안전 저장 & 멀티 사진첩',
         bullets: [
-          '별도 회원가입 없이 Google 로그인만으로 시작하며, localStorage 영구 세션과 로컬 스냅샷·IndexedDB 캐시로 앱을 껐다 켜도 로그인이 풀리지 않고 기록이 즉시 표시됩니다.',
-          '모든 그림·일기는 개발자 서버가 아닌 본인 Google Drive 앱 전용 공간(appDataFolder)에만 저장되며, 상단 "+ 사진첩 추가"로 주제별 사진첩(그림일기, 말씀카드 등)을 독립 관리하고 삭제 전 확인 팝업으로 실수를 방지합니다.',
+          '별도 회원가입 없이 Google 로그인만으로 시작하며, 모든 그림·일기는 개발자 서버가 아닌 본인 Google Drive 앱 전용 공간(appDataFolder)에만 저장됩니다.',
+          '상단 "+ 사진첩 추가"로 주제별 사진첩(예: 그림일기, 말씀카드, 여행 기록)을 여러 개 만들고 탭으로 즉시 전환할 수 있으며, 같은 날짜에도 사진첩마다 독립 저장됩니다.',
           '같은 Google 계정으로 스마트폰·태블릿·PC 어디서든 접속하면 모든 사진첩·일기와 스타일 설정이 자동 동기화됩니다.',
         ],
       },
       {
-        heading: '보기 전환 · 폴라로이드/A2 이미지·PDF 저장 · 스타일 설정',
+        heading: '보기 전환 · A4 PDF 저장 · 스타일 설정',
         bullets: [
-          '달력 날짜 클릭 또는 "+ 일기 쓰기"(모바일 우측 하단 플로팅 버튼)로 그림(투명 PNG/WebP 보존)과 줄노트 일기(실시간 글자 수 체크)를 기록합니다.',
-          '주간(7일 펼침) · 월간(1:1 정사각형 달력 / 그림 앨범) · 연간(365칸 화첩) 보기와 기록된 연도만 표시하는 연도·월 드롭다운으로 빠르게 이동합니다.',
-          '상단 저장 버튼 또는 일기 상세의 "이미지 저장"에서 일간 폴라로이드 카드(1120px), 주간/월간 A4, 연간 A2 대형 고화질 포스터(2960×4186px)를 고화질 PNG 이미지 또는 PDF로 바로 저장합니다.',
+          '달력 날짜 클릭 또는 "+ 일기 쓰기"로 그림(투명 PNG/WebP 보존 자동 압축)과 줄노트 일기(실시간 글자 수 체크)를 기록합니다.',
+          '주간(7일 펼침) · 월간(1:1 정사각형 달력 / 그림 앨범 전환) · 연간(365칸 썸네일 화첩) 보기와 헤더 연도·월 드롭다운으로 원하는 시점으로 바로 이동합니다.',
+          '상단 PDF 버튼에서 주간·월간·연간 전용 A4 양식을 미리보고, 선택한 글꼴·테마 색상·현재 사진첩 이름이 반영된 PDF 파일로 저장합니다.',
           '스타일 설정에서 8개 언어, 무료 한글 폰트 8종, 7종 테마 프리셋과 페이지 전체 배경색 연동·커스텀 배경색 HEX 피커를 자유롭게 지정할 수 있습니다.',
         ],
       },
@@ -266,12 +266,12 @@ export const LIVE_PROJECTS: LiveProject[] = [
     stack: {
       backend: ['Serverless (No Backend)', 'Google Identity Services', 'Google Drive API'],
       frontend: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS v4', 'html2canvas-pro · jsPDF'],
-      mobile: ['vite-plugin-pwa', 'IndexedDB · Local Snapshot Cache', 'iOS/Android/PC 설치형 PWA'],
+      mobile: ['vite-plugin-pwa', 'IndexedDB Cache', 'iOS/Android/PC 설치형 PWA'],
       infra: ['Firebase Hosting (정적 배포)', 'Cloudflare DNS (diary.dreamik.dev)'],
     },
     accessSteps: {
       web: 'https://diary.dreamik.dev 접속 → Google 계정 로그인만으로 즉시 기록을 시작합니다.',
-      android: 'Chrome 우측 상단 프로필 아바타 메뉴 → "앱 설치"로 원클릭 설치합니다.',
+      android: 'Chrome 상단 "앱 설치" 버튼으로 원클릭 설치합니다.',
       ios: 'Safari 공유 버튼 → "홈 화면에 추가"로 앱처럼 실행합니다.',
     },
     screenshots: [
@@ -307,8 +307,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
       },
       {
         src: '/screenshots/grim-ilgi/pdf-preview.png',
-        title: 'PDF · 고화질 PNG 양식 미리보기',
-        caption: '일간 폴라로이드·주간/월간 A4·연간 A2 포스터 PNG 및 PDF 즉시 저장',
+        title: 'A4 PDF 양식 미리보기',
+        caption: '주간·월간·연간 전용 A4 인쇄 양식 선택 및 즉시 저장',
         aspect: 'desktop',
       },
       {
@@ -328,8 +328,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
     summary:
       '레거시 Spring MVC 쇼핑몰을 Java 21 · Spring Boot 3.4 · React 19로 전면 현대화한 패션 스토어입니다. 100% 오리지널 AI 스튜디오 화보, 쿠폰 주문, Chart.js 관리자 통계를 원클릭 데모로 바로 체험할 수 있습니다.',
     accentColor: '#0f172a',
-    badgeBg: 'bg-slate-100',
-    badgeText: 'text-slate-800',
+    badgeBg: 'bg-slate-100 dark:bg-slate-800',
+    badgeText: 'text-slate-800 dark:text-slate-200',
     liveUrl: 'https://zenclub.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4463c260931881a29ed4ee72eab25bd1',
     platforms: ['Web (Responsive)', 'Admin Console'],

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { ProjectScreenshot } from '../data/projects';
@@ -16,6 +16,26 @@ export function ImageLightbox({
   onClose,
   onNavigate,
 }: ImageLightboxProps) {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const isOpen = activeIndex !== null && Boolean(screenshots[activeIndex]);
+
+  // DIG Focus Management & Body Scroll Lock
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Focus close button so keyboard users enter the dialog immediately
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus?.();
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (activeIndex === null) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -61,9 +81,10 @@ export function ImageLightbox({
                 <h3 className="truncate text-base font-semibold text-white">{current.title}</h3>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
-                className="shrink-0 rounded-lg p-2 text-stone-300 transition hover:bg-stone-800 hover:text-white"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-stone-300 transition hover:bg-stone-800 hover:text-white active:scale-[0.96]"
                 aria-label="닫기"
               >
                 <X className="h-5 w-5" />
@@ -87,7 +108,7 @@ export function ImageLightbox({
                     onClick={() =>
                       onNavigate((activeIndex - 1 + screenshots.length) % screenshots.length)
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-stone-700 px-3 py-1.5 text-xs font-medium text-stone-200 transition hover:bg-stone-800"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-stone-700 px-3.5 py-2 text-xs font-semibold text-stone-200 transition hover:bg-stone-800 active:scale-[0.98]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     이전
@@ -95,7 +116,7 @@ export function ImageLightbox({
                   <button
                     type="button"
                     onClick={() => onNavigate((activeIndex + 1) % screenshots.length)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-stone-700 px-3 py-1.5 text-xs font-medium text-stone-200 transition hover:bg-stone-800"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-stone-700 px-3.5 py-2 text-xs font-semibold text-stone-200 transition hover:bg-stone-800 active:scale-[0.98]"
                   >
                     다음
                     <ChevronRight className="h-4 w-4" />

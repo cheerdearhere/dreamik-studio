@@ -48,7 +48,7 @@ function PolicyHeader({
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <Link
           to={privacyPath}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition active:scale-[0.98] ${
             mode === 'privacy'
               ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-950'
               : 'border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800'
@@ -59,7 +59,7 @@ function PolicyHeader({
         </Link>
         <Link
           to={termsPath}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition active:scale-[0.98] ${
             mode === 'terms'
               ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-950'
               : 'border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800'
@@ -119,7 +119,7 @@ export function PrivacyPolicyPage() {
               <a
                 href={project.liveUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="font-semibold text-stone-900 underline dark:text-stone-100"
               >
                 {project.liveUrl}

@@ -7,6 +7,7 @@ import { AppsPage } from './pages/AppsPage';
 import { AppDetailPage } from './pages/AppDetailPage';
 import { AccessPage } from './pages/AccessPage';
 import { TechStackPage } from './pages/TechStackPage';
+import { DesignSystemPage } from './pages/DesignSystemPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { LicenseCheckPage } from './pages/LicenseCheckPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/PolicyPages';
@@ -33,6 +34,7 @@ export function AppRoutes() {
         <Route path="/apps/:slug/terms" element={<TermsPage />} />
         <Route path="/access" element={<AccessPage />} />
         <Route path="/stack" element={<TechStackPage />} />
+        <Route path="/design" element={<DesignSystemPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/license-check" element={<LicenseCheckPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />

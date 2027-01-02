@@ -101,4 +101,31 @@ describe('Dreamik Studio Public Portal', () => {
     renderAt('/apps/disciple/privacy');
     expect(screen.getByRole('heading', { name: 'Disciple 개인정보처리방침' })).toBeInTheDocument();
   });
+
+  it('provides Skip-to-Content link and Escape-closable mobile menu', () => {
+    renderAt('/');
+    const skipLink = screen.getByRole('link', { name: '본문으로 건너뛰기' });
+    expect(skipLink).toHaveAttribute('href', '#main-content');
+    expect(document.getElementById('main-content')).toBeInTheDocument();
+
+    const menuBtn = screen.getByRole('button', { name: '메뉴 열기' });
+    fireEvent.click(menuBtn);
+    expect(screen.getByRole('navigation', { name: '모바일 메뉴' })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('navigation', { name: '모바일 메뉴' })).not.toBeInTheDocument();
+  });
+
+  it('renders public Design Interface Guidelines page (/design) with interactive demo', () => {
+    renderAt('/design');
+    expect(
+      screen.getByRole('heading', { name: 'Dreamik Studio 디자인 인터페이스 가이드라인' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('5대 통합 인터페이스 원칙')).toBeInTheDocument();
+    expect(screen.getByText('시맨틱 컬러 · 표면 계층 토큰 (실시간 테마 연동)')).toBeInTheDocument();
+
+    const demoBtn = screen.getByRole('button', { name: /Primary CTA/ });
+    fireEvent.click(demoBtn);
+    expect(screen.getByText('1회 클릭')).toBeInTheDocument();
+  });
 });

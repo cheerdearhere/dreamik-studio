@@ -45,21 +45,21 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/apps"
-                className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 active:scale-[0.98] dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
               >
                 앱 소개 · 사용 가이드
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/access"
-                className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition hover:border-stone-400 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:bg-stone-800"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition hover:border-stone-400 hover:bg-stone-50 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:bg-stone-800"
               >
                 <Compass className="h-4 w-4" />
                 웹 · 앱 접근 방법
               </Link>
               <Link
                 to="/stack"
-                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-100/80 px-4 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-200/70 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-200 bg-stone-100/80 px-4 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-200/70 active:scale-[0.98] dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 <Layers className="h-4 w-4" />
                 기술 스택 상세
@@ -184,7 +184,7 @@ export function HomePage() {
                   <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-2">
                     <Link
                       to={`/apps/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-stone-700 active:scale-[0.98] dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
                     >
                       상세 · 사용 가이드
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -192,11 +192,11 @@ export function HomePage() {
                     <a
                       href={project.liveUrl}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                     >
                       서비스 열기
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

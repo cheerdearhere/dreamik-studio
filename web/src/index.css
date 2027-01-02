@@ -1,6 +1,37 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Dreamik Studio Design Interface Guidelines (DIG v1.0) — Semantic Tokens */
+:root {
+  --surface-canvas: #faf9f7;
+  --surface-card: #ffffff;
+  --surface-subtle: #f5f5f4;
+  --surface-elevated: rgba(250, 249, 247, 0.92);
+  --ink-primary: #0c0a09;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --border-subtle: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --action-primary-bg: #1c1917;
+  --action-primary-fg: #ffffff;
+  --focus-ring: #2563eb;
+}
+
+html.dark {
+  --surface-canvas: #0c0a09;
+  --surface-card: #1c1917;
+  --surface-subtle: #292524;
+  --surface-elevated: rgba(12, 10, 9, 0.9);
+  --ink-primary: #fafaf9;
+  --ink-secondary: #d6d3d1;
+  --ink-muted: #a8a29e;
+  --border-subtle: #292524;
+  --border-strong: #44403c;
+  --action-primary-bg: #f5f5f4;
+  --action-primary-fg: #0c0a09;
+  --focus-ring: #60a5fa;
+}
+
 @layer base {
   html,
   body,
@@ -20,15 +51,40 @@
       sans-serif;
     word-break: keep-all;
     overflow-wrap: break-word;
-    background-color: #faf9f7;
-    color: #18181b;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
     transition: background-color 150ms ease, color 150ms ease;
   }
 
-  html.dark body {
-    background-color: #0c0a09;
-    color: #f5f5f4;
+  /* Microsoft Keyboard-First & WCAG 2.1 AA Focus Ring */
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
+
+  #main-content:focus {
+    outline: none;
+  }
+}
+
+/* Skip to Content Link (visible only on keyboard focus) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 .studio-grid-bg {
@@ -42,4 +98,16 @@ html.dark .studio-grid-bg {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Apple HIG & Material 3 Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

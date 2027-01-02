@@ -69,7 +69,8 @@ export function AccessPage() {
                 <button
                   type="button"
                   onClick={() => handleCopy(project.slug, project.liveUrl)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+                  aria-label={`${project.name} 주소 복사`}
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 active:scale-[0.96] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                 >
                   {copiedSlug === project.slug ? (
                     <>
@@ -120,15 +121,15 @@ export function AccessPage() {
               <a
                 href={project.liveUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-stone-700 active:scale-[0.98] dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
               >
                 바로 접속
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <Link
                 to={`/apps/${project.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
               >
                 화면 · 가이드
               </Link>
@@ -136,8 +137,8 @@ export function AccessPage() {
                 <a
                   href={project.notionGuideUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   노션 매뉴얼
@@ -203,7 +204,7 @@ export function AccessPage() {
         </div>
         <Link
           to="/license-check"
-          className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-stone-900 transition hover:bg-stone-200"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-stone-900 transition hover:bg-stone-200 active:scale-[0.98]"
         >
           라이센스 조회 열기
         </Link>

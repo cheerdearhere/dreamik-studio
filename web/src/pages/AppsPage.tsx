@@ -37,14 +37,14 @@ export function AppsPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             to="/privacy"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
           >
             <Shield className="h-3.5 w-3.5" />
             개인정보처리방침
           </Link>
           <Link
             to="/terms"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 active:scale-[0.98] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
           >
             <FileText className="h-3.5 w-3.5" />
             서비스 이용약관
@@ -112,7 +112,7 @@ export function AppsPage() {
                 <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-stone-100 pt-5 dark:border-stone-800">
                   <Link
                     to={`/apps/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-stone-700 sm:text-sm dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-stone-700 active:scale-[0.98] sm:text-sm dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-200"
                   >
                     상세 · 사용 가이드 ({project.screenshots.length}장)
                     <ArrowRight className="h-4 w-4" />
@@ -120,7 +120,7 @@ export function AppsPage() {
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-50 sm:text-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                   >
                     웹 바로 열기
@@ -130,7 +130,7 @@ export function AppsPage() {
                     <a
                       href={project.notionGuideUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
                     >
                       <BookOpen className="h-3.5 w-3.5" />

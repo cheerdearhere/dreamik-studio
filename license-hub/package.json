@@ -1,0 +1,14 @@
+{
+  "name": "dreamik-license-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only Control Plane (127.0.0.1:9000) for Dreamik Studio unified license management with Ed25519 signing, SQLite ledger (PG-ready), and one-way Cloudflare R2 snapshot publishing.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

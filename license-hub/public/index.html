@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dreamik License Hub — 내 PC 전용 통합 관리자 (127.0.0.1)</title>
+    <style>
+      :root {
+        --bg: #faf9f7;
+        --card: #ffffff;
+        --subtle: #f5f5f4;
+        --ink: #0c0a09;
+        --muted: #57534e;
+        --border: #e7e5e4;
+        --primary: #1c1917;
+        --primary-fg: #ffffff;
+        --focus: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        word-break: keep-all;
+      }
+      :is(button, input, select):focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(250, 249, 247, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 20px; }
+      .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      }
+      .badge-local { background: #ecfdf5; color: #065f46; }
+      .badge-active { background: #ecfdf5; color: #065f46; }
+      .badge-trial { background: #eff6ff; color: #1d4ed8; }
+      .badge-grace { background: #fffbeb; color: #92400e; }
+      .badge-expired, .badge-suspended { background: #fff1f2; color: #9f1239; }
+      .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+      .card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 16px; padding: 18px;
+      }
+      .kpi { font-size: 26px; font-weight: 800; margin: 6px 0 2px; }
+      .muted { color: var(--muted); font-size: 13px; }
+      button {
+        min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+        cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink);
+        transition: transform 120ms ease, background 120ms ease;
+      }
+      button:active { transform: scale(0.98); }
+      button.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+      button.sm { min-height: 36px; padding: 0 11px; font-size: 12px; border-radius: 9px; }
+      input, select {
+        min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #d6d3d1;
+        background: #fff; font-size: 14px; color: var(--ink);
+      }
+      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+      th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+      th { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+      .toast {
+        position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff;
+        padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2); display: none; z-index: 50;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div>
+          <span class="badge badge-local">🔒 Local Control Plane · 127.0.0.1 전용</span>
+          <h1 style="margin:6px 0 0; font-size:20px;">Dreamik Studio 통합 라이센스 마스터</h1>
+        </div>
+        <div class="row">
+          <button id="btnBackup" type="button">암호화 백업</button>
+          <button id="btnPublish" type="button" class="primary">Cloudflare Edge 발행</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="kpiGrid" class="grid4"></div>
+
+      <section class="card" style="margin-top:20px;">
+        <h2 style="margin:0; font-size:16px;">신규 라이센스 발급</h2>
+        <p class="muted" style="margin:4px 0 0;">Disciple(60일 체험 / 월·년 / 미자립교회 영구) · Cawoon(매장별 월·년) · Laterite(지방 관할)</p>
+        <form id="issueForm">
+          <div class="form-grid">
+            <select name="productCode" required>
+              <option value="DISCIPLE">Disciple (교회·부서)</option>
+              <option value="CAWOON">Cawoon (카페 매장)</option>
+              <option value="LATERITE">Laterite v1 (지방 관할)</option>
+            </select>
+            <select name="scopeType" required>
+              <option value="CHURCH">CHURCH (교회)</option>
+              <option value="DEPARTMENT">DEPARTMENT (부서)</option>
+              <option value="CAFE_SHOP">CAFE_SHOP (카페 매장)</option>
+              <option value="LOCAL_GOV_REGION">LOCAL_GOV_REGION (지자체/지역)</option>
+            </select>
+            <select name="planType" required>
+              <option value="TRIAL_60D">TRIAL_60D (60일 무료 체험)</option>
+              <option value="MONTHLY">MONTHLY (월간 구독)</option>
+              <option value="YEARLY">YEARLY (연간 구독)</option>
+              <option value="PERPETUAL_GRANT">PERPETUAL_GRANT (미자립교회 영구)</option>
+            </select>
+            <input name="externalTenantId" placeholder="조직/매장 ID (예: church_12)" required />
+            <input name="parentTenantId" placeholder="상위 ID / 관할지역코드 (선택)" />
+            <input name="tenantName" placeholder="조직명 (예: 시온성교회 청년부)" required />
+            <input name="amountKrw" type="number" min="0" step="1000" placeholder="입금액 KRW (선택)" />
+            <input name="grantReason" placeholder="메모 / 미자립교회 사유 (선택)" />
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="primary">라이센스 발급</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" style="margin-top:20px; overflow-x:auto;">
+        <div class="row">
+          <h2 style="margin:0; font-size:16px;">라이센스 원장</h2>
+          <div class="row">
+            <select id="filterProduct">
+              <option value="ALL">전체 제품</option>
+              <option value="DISCIPLE">Disciple</option>
+              <option value="CAWOON">Cawoon</option>
+              <option value="LATERITE">Laterite v1</option>
+            </select>
+            <input id="filterSearch" placeholder="키 · 조직명 검색" />
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>라이센스 키</th>
+              <th>제품 / 범위</th>
+              <th>조직명</th>
+              <th>플랜 · 상태</th>
+              <th>만료일</th>
+              <th>관리 액션</th>
+            </tr>
+          </thead>
+          <tbody id="licenseRows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.display = 'block';
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          headers: { 'Content-Type': 'application/json' },
+          ...opts,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || '요청 실패');
+        return data;
+      }
+
+      function statusBadge(s) {
+        const map = {
+          ACTIVE: ['badge-active', '활성'],
+          TRIAL: ['badge-trial', '체험중'],
+          GRACE_PERIOD: ['badge-grace', '유예기간'],
+          EXPIRED: ['badge-expired', '만료'],
+          SUSPENDED: ['badge-suspended', '정지'],
+        };
+        const [cls, label] = map[s] || ['badge-trial', s];
+        return `<span class="badge ${cls}">${label}</span>`;
+      }
+
+      async function refresh() {
+        const [{ summary, r2Configured }, { items }] = await Promise.all([
+          api('/api/admin/dashboard'),
+          api(`/api/admin/licenses?product=${encodeURIComponent(document.getElementById('filterProduct').value)}&q=${encodeURIComponent(document.getElementById('filterSearch').value)}`),
+        ]);
+
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="card"><div class="muted">전체 / 활성 라이센스</div><div class="kpi">${summary.totalLicenses} / ${summary.activeCount}</div><div class="muted">체험 ${summary.trialCount} · 영구 ${summary.perpetualCount}</div></div>
+          <div class="card"><div class="muted">14일 내 만료 임박</div><div class="kpi">${summary.expiringSoonCount}건</div><div class="muted">만료·정지 ${summary.suspendedOrExpiredCount}건</div></div>
+          <div class="card"><div class="muted">이번 달 확인 입금액</div><div class="kpi">₩${summary.monthlyRevenueKrw.toLocaleString()}</div><div class="muted">${summary.monthlyPaymentCount}건 (PG 확장 스키마)</div></div>
+          <div class="card"><div class="muted">Ed25519 키 & Edge</div><div class="kpi" style="font-size:15px; font-family:monospace;">${summary.keyKid}</div><div class="muted">${r2Configured ? 'Cloudflare R2 연동됨' : '로컬 스냅샷 모드 (.env R2 설정 가능)'}</div></div>
+        `;
+
+        document.getElementById('licenseRows').innerHTML = items.length === 0
+          ? '<tr><td colspan="6" class="muted">등록된 라이센스가 없습니다. 위 폼에서 첫 라이센스를 발급해 보세요.</td></tr>'
+          : items.map((row) => `
+            <tr>
+              <td><code>${row.license_key}</code><div class="muted">v${row.version}</div></td>
+              <td><strong>${row.product_code}</strong><div class="muted">${row.scope_type}</div></td>
+              <td><strong>${row.tenant_name}</strong><div class="muted">${row.external_tenant_id}${row.parent_tenant_id ? ' / ' + row.parent_tenant_id : ''}</div></td>
+              <td>${statusBadge(row.effective_status)}<div class="muted">${row.plan_type}</div></td>
+              <td>${row.expires_at ? row.expires_at.slice(0, 10) : '영구 (만료없음)'}</td>
+              <td>
+                <div class="row" style="justify-content:flex-start; gap:6px;">
+                  <button type="button" class="sm" onclick="extendLic(${row.license_id}, 'MONTH')">+1개월</button>
+                  <button type="button" class="sm" onclick="extendLic(${row.license_id}, 'YEAR')">+1년</button>
+                  <button type="button" class="sm" onclick="copyToken(${row.license_id})">서명토큰</button>
+                  <button type="button" class="sm" onclick="toggleSuspend(${row.license_id}, ${row.effective_status === 'SUSPENDED'})">
+                    ${row.effective_status === 'SUSPENDED' ? '재활성' : '정지'}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+      }
+
+      window.extendLic = async (id, unit) => {
+        const amount = prompt(`${unit === 'YEAR' ? '1년' : '1개월'} 연장 입금액(원, 무료면 0):`, '0');
+        if (amount === null) return;
+        try {
+          await api(`/api/admin/licenses/${id}/extend`, {
+            method: 'POST',
+            body: JSON.stringify({ periodUnit: unit, periodCount: 1, amountKrw: Number(amount) || 0 }),
+          });
+          showToast('기간이 연장되었습니다. Edge 발행을 누르면 외부에 즉시 반영됩니다.');
+          refresh();
+        } catch (e) { showToast(e.message); }
+      };
+
+      window.toggleSuspend = async (id, isSuspended) => {
+        const action = isSuspended ? 'reactivate' : 'suspend';
+        if (!confirm(isSuspended ? '이 라이센스를 다시 활성화할까요?' : '이 라이센스를 일시정지할까요?')) return;
+        try {
+          await api(`/api/admin/licenses/${id}/${action}`, { method: 'POST', body: JSON.stringify({}) });
+          showToast(isSuspended ? '재활성화 완료' : '일시정지 완료');
+          refresh();
+        } catch (e) { showToast(e.message); }
+      };
+
+      window.copyToken = async (id) => {
+        try {
+          const data = await api(`/api/admin/licenses/${id}/token`);
+          await navigator.clipboard.writeText(data.token);
+          showToast(`Ed25519 서명 토큰(${data.licenseKey})이 클립보드에 복사되었습니다.`);
+        } catch (e) { showToast(e.message); }
+      };
+
+      document.getElementById('issueForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const body = Object.fromEntries(fd.entries());
+        try {
+          const { license } = await api('/api/admin/licenses', { method: 'POST', body: JSON.stringify(body) });
+          e.target.reset();
+          showToast(`발급 완료: ${license.license_key}`);
+          refresh();
+        } catch (err) { showToast(err.message); }
+      });
+
+      document.getElementById('btnPublish').addEventListener('click', async () => {
+        try {
+          const r = await api('/api/admin/publish', { method: 'POST', body: JSON.stringify({}) });
+          showToast(r.r2Uploaded ? `Cloudflare R2 발행 완료 (${r.count}건)` : `로컬 스냅샷 저장 완료 (${r.count}건 · R2 미설정)`);
+          refresh();
+        } catch (err) { showToast(err.message); }
+      });
+
+      document.getElementById('btnBackup').addEventListener('click', async () => {
+        try {
+          const r = await api('/api/admin/backup', { method: 'POST', body: JSON.stringify({}) });
+          showToast(`암호화 백업 완료 (${r.bytes} bytes)`);
+        } catch (err) { showToast(err.message); }
+      });
+
+      document.getElementById('filterProduct').addEventListener('change', refresh);
+      document.getElementById('filterSearch').addEventListener('input', refresh);
+      refresh();
+    </script>
+  </body>
+</html>

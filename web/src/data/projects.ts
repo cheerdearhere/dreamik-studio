@@ -51,6 +51,18 @@ export interface SimpleRoadmapProject {
   status: 'developing' | 'planned';
 }
 
+export interface UpcomingFeaturedProject {
+  id: string;
+  name: string;
+  subtitle: string;
+  statusLabel: string;
+  category: string;
+  pricingLabel: string;
+  summary: string;
+  platforms: string[];
+  highlights: string[];
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -418,7 +430,30 @@ export const LIVE_PROJECTS: LiveProject[] = [
 ];
 
 /**
- * 요청 정책: 개발 중 / 기획 중 프로젝트는 외부에 이름만 깔끔하게 표시
+ * 출시 임박 프리뷰 상세 공개 대상 (정식 오픈 전 핵심 기능 및 라이센스 정책 안내)
+ */
+export const UPCOMING_FEATURED_PROJECTS: UpcomingFeaturedProject[] = [
+  {
+    id: 'cawoon',
+    name: 'Cawoon - 카운',
+    subtitle: '멀티매장 소규모 개인 카페 통합 운영 플랫폼',
+    statusLabel: '출시 임박 · Pre-Release',
+    category: 'F&B · 매장 POS · 본사 운영',
+    pricingLabel: '매장별 월 · 년 라이센스',
+    summary:
+      '주문·제조(레시피/KDS)·재고 자동 차감·테이블 QR 주문·고객 4단계 리텐션·본사 직무별 2단계 전자결재까지 하나로 연결하는 멀티매장 카페 운영 시스템입니다.',
+    platforms: ['Web · Kiosk · KDS · DID', 'Windows (Tauri v2)', 'Android (API 36)', 'Wear OS'],
+    highlights: [
+      '매장 키오스크 · 테이블 QR · KDS/DID · 직원 모바일 · 본사 통합 콘솔 실시간 STOMP WebSocket 동기화',
+      '퇴사 직원 즉시 권한 차단 및 활성 WebSocket·리프레시 토큰 강제 무효화 보안 구조',
+      '내부망(LAN) 미니PC 오프라인 단독 운영 및 클라우드(Cloud Run + Redis Pub/Sub) 하이브리드 배포',
+      'Ed25519 서명 오프라인 라이센스 지원 · 매장별 월/년 구독 관리 (Dreamik License Hub 연동)',
+    ],
+  },
+];
+
+/**
+ * 요청 정책: 출시 임박 외 개발 중 / 기획 중 프로젝트는 외부에 이름만 깔끔하게 표시
  */
 export const DEVELOPING_PROJECTS: SimpleRoadmapProject[] = [
   { id: 'cawoon', name: 'Cawoon - 카운', status: 'developing' },

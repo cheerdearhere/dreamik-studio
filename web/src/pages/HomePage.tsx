@@ -13,6 +13,7 @@ import {
   DEVELOPING_PROJECTS,
   LIVE_PROJECTS,
   PLANNED_PROJECTS,
+  UPCOMING_FEATURED_PROJECTS,
 } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
 
@@ -219,18 +220,73 @@ export function HomePage() {
               </h2>
             </div>
             <span className="text-xs text-stone-500 dark:text-stone-400">
-              정식 배포 전 프로젝트는 프로젝트명만 안내합니다.
+              출시 임박 프로젝트는 핵심 프리뷰를, 그 외 진행 중 프로젝트는 이름만 안내합니다.
             </span>
           </div>
 
+          {/* Pre-Release Featured Showcase (Cawoon) */}
+          <div className="mt-6 space-y-4">
+            {UPCOMING_FEATURED_PROJECTS.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-5 sm:p-6 dark:border-amber-900/60 dark:bg-amber-950/20"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
+                    <Hammer className="h-3.5 w-3.5" />
+                    {item.statusLabel}
+                  </span>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-stone-700 ring-1 ring-stone-200 dark:bg-stone-900 dark:text-stone-200 dark:ring-stone-700">
+                    {item.pricingLabel}
+                  </span>
+                  <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                    {item.category}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 text-xl font-extrabold text-stone-950 dark:text-stone-50">
+                  {item.name}
+                </h3>
+                <p className="mt-0.5 text-sm font-semibold text-stone-700 dark:text-stone-300">
+                  {item.subtitle}
+                </p>
+                <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                  {item.summary}
+                </p>
+
+                <ul className="mt-4 grid gap-2 text-xs text-stone-700 sm:grid-cols-2 sm:text-sm dark:text-stone-300">
+                  {item.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.platforms.map((platform) => (
+                    <span
+                      key={platform}
+                      className="rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-stone-700 ring-1 ring-amber-200/80 dark:bg-stone-900 dark:text-stone-300 dark:ring-amber-900/50"
+                    >
+                      {platform}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-amber-200/70 bg-amber-50/40 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
+            <div className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-5 dark:border-amber-900/50 dark:bg-amber-950/15">
               <div className="flex items-center gap-2 text-sm font-bold text-amber-900 dark:text-amber-300">
                 <Hammer className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                 <span>개발 중 · 배포 준비 ({DEVELOPING_PROJECTS.length})</span>
               </div>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {DEVELOPING_PROJECTS.map((item) => (
+                {DEVELOPING_PROJECTS.filter(
+                  (p) => !UPCOMING_FEATURED_PROJECTS.some((u) => u.id === p.id)
+                ).map((item) => (
                   <li
                     key={item.id}
                     className="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm font-semibold text-stone-800 dark:border-amber-900/50 dark:bg-stone-900 dark:text-stone-100"

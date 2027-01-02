@@ -12,6 +12,7 @@
         --ink: #0c0a09;
         --muted: #57534e;
         --border: #e7e5e4;
+        --border-strong: #d6d3d1;
         --primary: #1c1917;
         --primary-fg: #ffffff;
         --focus: #2563eb;
@@ -19,12 +20,13 @@
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: var(--bg);
         color: var(--ink);
         word-break: keep-all;
+        overflow-wrap: break-word;
       }
-      :is(button, input, select):focus-visible {
+      :is(button, input, select, textarea):focus-visible {
         outline: 2px solid var(--focus);
         outline-offset: 2px;
       }
@@ -36,8 +38,8 @@
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--border);
       }
-      .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 20px; }
-      .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 16px 20px; }
+      .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
       .badge {
         display: inline-flex; align-items: center; gap: 6px;
         padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
@@ -47,33 +49,64 @@
       .badge-trial { background: #eff6ff; color: #1d4ed8; }
       .badge-grace { background: #fffbeb; color: #92400e; }
       .badge-expired, .badge-suspended { background: #fff1f2; color: #9f1239; }
-      .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+      .badge-warn { background: #f59e0b; color: #1c1917; font-size: 11px; padding: 2px 8px; }
+      .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
       .card {
         background: var(--card); border: 1px solid var(--border);
-        border-radius: 16px; padding: 18px;
+        border-radius: 16px; padding: 20px;
       }
       .kpi { font-size: 26px; font-weight: 800; margin: 6px 0 2px; }
       .muted { color: var(--muted); font-size: 13px; }
+      .tabs {
+        display: flex; flex-wrap: wrap; gap: 6px;
+        border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-top: 14px;
+      }
+      .tab-btn {
+        min-height: 44px; padding: 0 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
+        cursor: pointer; border: 1px solid var(--border); background: var(--subtle); color: var(--muted);
+        transition: all 140ms ease;
+      }
+      .tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+      .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
       button {
         min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
-        cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink);
+        cursor: pointer; border: 1px solid var(--border-strong); background: var(--card); color: var(--ink);
         transition: transform 120ms ease, background 120ms ease;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       }
+      button:hover { background: var(--subtle); }
       button:active { transform: scale(0.98); }
       button.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-      button.sm { min-height: 36px; padding: 0 11px; font-size: 12px; border-radius: 9px; }
+      button.primary:hover { background: #292524; }
+      button.danger { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+      button.sm { min-height: 36px; padding: 0 10px; font-size: 12px; border-radius: 9px; }
       input, select {
-        min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #d6d3d1;
-        background: #fff; font-size: 14px; color: var(--ink);
+        min-height: 44px; width: 100%; padding: 0 12px; border-radius: 10px;
+        border: 1px solid var(--border-strong); background: #fff; font-size: 14px; color: var(--ink);
       }
-      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+      input:disabled { background: var(--subtle); color: var(--muted); cursor: not-allowed; }
+      label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); }
+      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+      .hint-box {
+        margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+        background: var(--subtle); font-size: 12px; color: var(--muted); line-height: 1.5;
+      }
       table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
       th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-      th { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+      th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
       .toast {
         position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff;
         padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
-        box-shadow: 0 12px 30px rgba(0,0,0,0.2); display: none; z-index: 50;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2); display: none; z-index: 60;
+      }
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(12, 10, 9, 0.55); backdrop-filter: blur(2px);
+        display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal-card {
+        width: 100%; max-width: 480px; background: var(--card); border-radius: 18px;
+        border: 1px solid var(--border); padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.25);
       }
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; }
@@ -84,12 +117,15 @@
     <header>
       <div class="wrap row">
         <div>
-          <span class="badge badge-local">🔒 Local Control Plane · 127.0.0.1 전용</span>
+          <span class="badge badge-local">🔒 Local Control Plane · 127.0.0.1 전용 (외부 포트 0)</span>
           <h1 style="margin:6px 0 0; font-size:20px;">Dreamik Studio 통합 라이센스 마스터</h1>
         </div>
         <div class="row">
           <button id="btnBackup" type="button">암호화 백업</button>
-          <button id="btnPublish" type="button" class="primary">Cloudflare Edge 발행</button>
+          <button id="btnPublish" type="button" class="primary">
+            <span>Cloudflare Edge 발행</span>
+            <span id="unpublishedBadge" class="badge badge-warn" style="display:none;"></span>
+          </button>
         </div>
       </div>
     </header>
@@ -97,78 +133,271 @@
     <main class="wrap">
       <div id="kpiGrid" class="grid4"></div>
 
+      <!-- Product-Specific 5-Tab Issue Form -->
       <section class="card" style="margin-top:20px;">
-        <h2 style="margin:0; font-size:16px;">신규 라이센스 발급</h2>
-        <p class="muted" style="margin:4px 0 0;">Disciple(60일 체험 / 월·년 / 미자립교회 영구) · Cawoon(매장별 월·년) · Laterite(지방 관할)</p>
-        <form id="issueForm">
-          <div class="form-grid">
-            <select name="productCode" required>
-              <option value="DISCIPLE">Disciple (교회·부서)</option>
-              <option value="CAWOON">Cawoon (카페 매장)</option>
-              <option value="LATERITE">Laterite v1 (지방 관할)</option>
-            </select>
-            <select name="scopeType" required>
-              <option value="CHURCH">CHURCH (교회)</option>
-              <option value="DEPARTMENT">DEPARTMENT (부서)</option>
-              <option value="CAFE_SHOP">CAFE_SHOP (카페 매장)</option>
-              <option value="LOCAL_GOV_REGION">LOCAL_GOV_REGION (지자체/지역)</option>
-            </select>
-            <select name="planType" required>
-              <option value="TRIAL_60D">TRIAL_60D (60일 무료 체험)</option>
-              <option value="MONTHLY">MONTHLY (월간 구독)</option>
-              <option value="YEARLY">YEARLY (연간 구독)</option>
-              <option value="PERPETUAL_GRANT">PERPETUAL_GRANT (미자립교회 영구)</option>
-            </select>
-            <input name="externalTenantId" placeholder="조직/매장 ID (예: church_12)" required />
-            <input name="parentTenantId" placeholder="상위 ID / 관할지역코드 (선택)" />
-            <input name="tenantName" placeholder="조직명 (예: 시온성교회 청년부)" required />
-            <input name="amountKrw" type="number" min="0" step="1000" placeholder="입금액 KRW (선택)" />
-            <input name="grantReason" placeholder="메모 / 미자립교회 사유 (선택)" />
+        <div class="row">
+          <div>
+            <h2 style="margin:0; font-size:17px;">신규 라이센스 발급 (제품별 전용 탭)</h2>
+            <p class="muted" style="margin:4px 0 0;">제품을 선택하면 해당 서비스 정책에 맞는 입력칸만 자동으로 구성됩니다.</p>
           </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="primary">라이센스 발급</button>
+        </div>
+
+        <div id="issueTabs" class="tabs" role="tablist" aria-label="제품별 신규 발급 탭"></div>
+        <div id="issueHint" class="hint-box"></div>
+
+        <form id="issueForm">
+          <div id="issueFields" class="form-grid"></div>
+          <div class="row" style="margin-top:16px; justify-content:flex-start;">
+            <button type="submit" class="primary" id="issueSubmitBtn">라이센스 발급</button>
           </div>
         </form>
       </section>
 
+      <!-- Bottom 3-Tab Management Panel -->
       <section class="card" style="margin-top:20px; overflow-x:auto;">
         <div class="row">
-          <h2 style="margin:0; font-size:16px;">라이센스 원장</h2>
-          <div class="row">
-            <select id="filterProduct">
+          <div class="tabs" style="border:none; padding:0; margin:0;" role="tablist" aria-label="관리 원장 탭">
+            <button type="button" class="tab-btn active" data-panel="licenses">라이센스 원장</button>
+            <button type="button" class="tab-btn" data-panel="payments">입금 · 결제 내역</button>
+            <button type="button" class="tab-btn" data-panel="audits">감사 로그</button>
+          </div>
+          <div id="licenseFilters" class="row">
+            <select id="filterProduct" style="width:auto; min-width:150px;">
               <option value="ALL">전체 제품</option>
-              <option value="DISCIPLE">Disciple</option>
-              <option value="CAWOON">Cawoon</option>
-              <option value="LATERITE">Laterite v1</option>
+              <option value="DISCIPLE">⛪ Disciple</option>
+              <option value="CAWOON">☕ Cawoon</option>
+              <option value="LATERITE">🌾 Laterite v1</option>
+              <option value="COUPLE_HUB">💗 Couple Hub</option>
+              <option value="GRIM_ILGI">🎨 그림일기</option>
             </select>
-            <input id="filterSearch" placeholder="키 · 조직명 검색" />
+            <input id="filterSearch" style="width:210px;" placeholder="키 · 조직명 · 지역코드 검색" />
           </div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>라이센스 키</th>
-              <th>제품 / 범위</th>
-              <th>조직명</th>
-              <th>플랜 · 상태</th>
-              <th>만료일</th>
-              <th>관리 액션</th>
-            </tr>
-          </thead>
-          <tbody id="licenseRows"></tbody>
-        </table>
+
+        <div id="panelLicenses">
+          <table>
+            <thead>
+              <tr>
+                <th>라이센스 키</th>
+                <th>제품 / 범위</th>
+                <th>조직 · 사용자</th>
+                <th>플랜 · 상태</th>
+                <th>만료일</th>
+                <th>관리 액션</th>
+              </tr>
+            </thead>
+            <tbody id="licenseRows"></tbody>
+          </table>
+        </div>
+
+        <div id="panelPayments" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>일시</th>
+                <th>라이센스 키</th>
+                <th>제품 · 대상</th>
+                <th>결제 채널 / 수단</th>
+                <th>기간 · 금액</th>
+                <th>주문번호 / 메모</th>
+              </tr>
+            </thead>
+            <tbody id="paymentRows"></tbody>
+          </table>
+        </div>
+
+        <div id="panelAudits" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>시각</th>
+                <th>액션</th>
+                <th>라이센스 ID</th>
+                <th>사유 · 상세</th>
+              </tr>
+            </thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
       </section>
     </main>
+
+    <!-- DIG v1.0 Extend Modal -->
+    <div id="extendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="extendModalTitle">
+      <div class="modal-card">
+        <div class="row">
+          <h3 id="extendModalTitle" style="margin:0; font-size:17px;">라이센스 기간 연장</h3>
+          <button type="button" class="sm" onclick="closeModals()">닫기</button>
+        </div>
+        <p id="extendTargetLabel" class="muted" style="margin:6px 0 14px;"></p>
+        <form id="extendForm">
+          <input type="hidden" name="licenseId" />
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <label class="field">연장 단위
+              <select name="periodUnit">
+                <option value="MONTH">+1개월 (월간 연장)</option>
+                <option value="YEAR">+1년 (연간 연장)</option>
+                <option value="PERPETUAL">영구 라이센스로 전환 (만료 없음)</option>
+              </select>
+            </label>
+            <label class="field">결제 채널 (PG 확장 호환)
+              <select name="billingProvider">
+                <option value="MANUAL">수동 입금 확인 (무통장 · 수수료 0원)</option>
+                <option value="TOSS">Toss Payments (향후 PG 연동)</option>
+                <option value="PORTONE">PortOne (향후 PG 연동)</option>
+                <option value="GRANT">무료 / 미자립교회 지원</option>
+              </select>
+            </label>
+            <label class="field">입금액 (KRW)
+              <input name="amountKrw" type="number" min="0" step="1000" value="0" />
+            </label>
+            <label class="field">입금자명 / 담당자
+              <input name="payerName" placeholder="예: 시온성교회 재정부" />
+            </label>
+            <label class="field">메모 / 영수증·사유
+              <input name="receiptMemo" placeholder="예: 2027년 1분기 입금 확인" />
+            </label>
+          </div>
+          <div class="row" style="margin-top:16px; justify-content:flex-end;">
+            <button type="button" onclick="closeModals()">취소</button>
+            <button type="submit" class="primary">연장 확정</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DIG v1.0 Suspend/Reactivate Confirm Modal -->
+    <div id="suspendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="suspendModalTitle">
+      <div class="modal-card">
+        <div class="row">
+          <h3 id="suspendModalTitle" style="margin:0; font-size:17px;">상태 변경 확인</h3>
+          <button type="button" class="sm" onclick="closeModals()">닫기</button>
+        </div>
+        <p id="suspendTargetLabel" class="muted" style="margin:8px 0 14px;"></p>
+        <form id="suspendForm">
+          <input type="hidden" name="licenseId" />
+          <input type="hidden" name="action" />
+          <label class="field">변경 사유 (감사 로그에 기록됨)
+            <input name="reason" placeholder="예: 장기 미납 정지 / 입금 확인 후 재활성화" />
+          </label>
+          <div class="row" style="margin-top:16px; justify-content:flex-end;">
+            <button type="button" onclick="closeModals()">취소</button>
+            <button type="submit" id="suspendSubmitBtn" class="danger">확인</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
+      const PRODUCT_TABS = [
+        {
+          code: 'DISCIPLE',
+          label: '⛪ Disciple',
+          hint: '교회 또는 부서 단위로 60일 무료 체험 후 월/년 구독을 연장합니다. 재정적으로 어려운 미자립교회는 "미자립교회 영구 지원"을 선택하면 만료일 없는 영구 라이센스가 발급됩니다.',
+          scopes: [
+            ['CHURCH', '교회 전체 (CHURCH)'],
+            ['DEPARTMENT', '부서 단독 (DEPARTMENT)'],
+          ],
+          plans: [
+            ['TRIAL_60D', '60일 무료 체험 (TRIAL_60D)'],
+            ['MONTHLY', '월간 구독 (MONTHLY)'],
+            ['YEARLY', '연간 구독 (YEARLY)'],
+            ['PERPETUAL_GRANT', '미자립교회 영구 지원 (PERPETUAL_GRANT)'],
+          ],
+          tenantIdLabel: '교회 / 부서 ID',
+          tenantIdPlaceholder: '예: church_12 또는 dept_youth_3',
+          parentLabel: '상위 교회 ID (부서일 때 선택)',
+          parentPlaceholder: '예: church_12',
+          parentRequired: false,
+          tenantNameLabel: '교회 / 부서명',
+          tenantNamePlaceholder: '예: 시온성교회 청년부',
+          showStoreFields: false,
+        },
+        {
+          code: 'CAWOON',
+          label: '☕ Cawoon (카운)',
+          hint: '카페 매장별로 월/년 구독 라이센스를 발급합니다. 내부망(LAN) 오프라인 매장은 발급 후 행의 ".lic.json" 버튼으로 서명 파일을 내려받아 매장 미니PC에 적용할 수 있습니다.',
+          scopes: [['CAFE_SHOP', '카페 매장 (CAFE_SHOP)']],
+          plans: [
+            ['MONTHLY', '매장 월간 구독 (MONTHLY)'],
+            ['YEARLY', '매장 연간 구독 (YEARLY)'],
+          ],
+          tenantIdLabel: '매장 코드 (shopId)',
+          tenantIdPlaceholder: '예: shop_hapjeong',
+          parentLabel: '본사 / 브랜드 ID (다지점 선택)',
+          parentPlaceholder: '예: hq_moonlight',
+          parentRequired: false,
+          tenantNameLabel: '매장명',
+          tenantNamePlaceholder: '예: 달빛커피 합정점',
+          showStoreFields: false,
+        },
+        {
+          code: 'LATERITE',
+          label: '🌾 Laterite (Late)',
+          hint: '관할 지자체 코드(parentTenantId)를 기준으로 지방 관리자가 자기 지역 소속 라이센스만 조회할 수 있도록 격리합니다.',
+          scopes: [['LOCAL_GOV_REGION', '지자체 관할 기관/농장 (LOCAL_GOV_REGION)']],
+          plans: [
+            ['YEARLY', '연간 계약 (YEARLY)'],
+            ['MONTHLY', '월간 계약 (MONTHLY)'],
+          ],
+          tenantIdLabel: '기관 / 농장 ID',
+          tenantIdPlaceholder: '예: farm_naju_01',
+          parentLabel: '관할 지역 코드 (필수 · 지방관리자 격리키)',
+          parentPlaceholder: '예: JEONNAM_NAJU',
+          parentRequired: true,
+          tenantNameLabel: '기관 / 농장명',
+          tenantNamePlaceholder: '예: 나주 배농장 1호',
+          showStoreFields: false,
+        },
+        {
+          code: 'COUPLE_HUB',
+          label: '💗 Couple Hub (영구)',
+          hint: '유료 앱 구매(Google Play / App Store) 시 커플 2인 모두에게 영구 라이센스(LIFETIME_STORE)가 자동 연동됩니다. 스토어 주문번호를 기록하거나 지인·이벤트용 영구 라이센스를 직접 발급할 수 있습니다.',
+          scopes: [['COUPLE', '커플 단위 (COUPLE · 1인 구매 시 2인 적용)']],
+          plans: [
+            ['LIFETIME_STORE', '스토어 앱 구매 영구 (LIFETIME_STORE)'],
+            ['PERPETUAL_GRANT', '직접 선물 · 무료 영구 (PERPETUAL_GRANT)'],
+          ],
+          tenantIdLabel: '커플 ID 또는 대표 이메일',
+          tenantIdPlaceholder: '예: couple_102 또는 user@gmail.com',
+          parentLabel: '연결 파트너 이메일 (선택)',
+          parentPlaceholder: '예: partner@gmail.com',
+          parentRequired: false,
+          tenantNameLabel: '커플 표시명',
+          tenantNamePlaceholder: '예: 민수♥지영 커플',
+          showStoreFields: true,
+        },
+        {
+          code: 'GRIM_ILGI',
+          label: '🎨 그림일기 (영구)',
+          hint: '유료 앱 구매(Google Play / App Store) 시 해당 Google/Apple 계정에 영구 라이센스(LIFETIME_STORE)를 연동합니다. 서버 없이 Ed25519 서명 토큰으로도 오프라인·웹 검증이 가능합니다.',
+          scopes: [['USER', '개인 계정 단위 (USER)']],
+          plans: [
+            ['LIFETIME_STORE', '스토어 앱 구매 영구 (LIFETIME_STORE)'],
+            ['PERPETUAL_GRANT', '직접 선물 · 무료 영구 (PERPETUAL_GRANT)'],
+          ],
+          tenantIdLabel: '사용자 이메일 / 계정 ID',
+          tenantIdPlaceholder: '예: diary-user@gmail.com',
+          parentLabel: '기기 / 플랫폼 메모 (선택)',
+          parentPlaceholder: '예: Android + Web',
+          parentRequired: false,
+          tenantNameLabel: '사용자 표시명',
+          tenantNamePlaceholder: '예: 그림일기 구매자',
+          showStoreFields: true,
+        },
+      ];
+
+      let activeIssueCode = 'DISCIPLE';
+      let activePanel = 'licenses';
       const toastEl = document.getElementById('toast');
+
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.style.display = 'block';
         clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+        window.__toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3400);
       }
 
       async function api(path, opts = {}) {
@@ -180,6 +409,74 @@
         if (!res.ok) throw new Error(data.detail || '요청 실패');
         return data;
       }
+
+      function renderIssueTabs() {
+        document.getElementById('issueTabs').innerHTML = PRODUCT_TABS.map((t) => `
+          <button type="button" role="tab" aria-selected="${t.code === activeIssueCode}"
+            class="tab-btn ${t.code === activeIssueCode ? 'active' : ''}"
+            onclick="selectIssueTab('${t.code}')">${t.label}</button>
+        `).join('');
+
+        const tab = PRODUCT_TABS.find((t) => t.code === activeIssueCode);
+        document.getElementById('issueHint').textContent = tab.hint;
+        document.getElementById('issueSubmitBtn').textContent = `${tab.label} 라이센스 발급`;
+
+        document.getElementById('issueFields').innerHTML = `
+          <input type="hidden" name="productCode" value="${tab.code}" />
+          <label class="field">적용 범위
+            <select name="scopeType" required>
+              ${tab.scopes.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
+            </select>
+          </label>
+          <label class="field">플랜 유형
+            <select name="planType" id="issuePlanSelect" required onchange="syncAmountLock()">
+              ${tab.plans.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
+            </select>
+          </label>
+          <label class="field">${tab.tenantIdLabel} *
+            <input name="externalTenantId" placeholder="${tab.tenantIdPlaceholder}" required />
+          </label>
+          <label class="field">${tab.parentLabel} ${tab.parentRequired ? '*' : ''}
+            <input name="parentTenantId" placeholder="${tab.parentPlaceholder}" ${tab.parentRequired ? 'required' : ''} />
+          </label>
+          <label class="field">${tab.tenantNameLabel} *
+            <input name="tenantName" placeholder="${tab.tenantNamePlaceholder}" required />
+          </label>
+          ${tab.showStoreFields ? `
+            <label class="field">구매 채널 (스토어)
+              <select name="billingProvider">
+                <option value="GOOGLE_PLAY">Google Play 스토어</option>
+                <option value="APP_STORE">Apple App Store</option>
+                <option value="MANUAL">직접 발급 / 이벤트</option>
+              </select>
+            </label>
+            <label class="field">스토어 주문번호 (선택)
+              <input name="externalPaymentId" placeholder="예: GPA.3311-2222-3333-44444" />
+            </label>
+          ` : ''}
+          <label class="field">결제 / 입금액 (KRW)
+            <input name="amountKrw" id="issueAmountInput" type="number" min="0" step="100" placeholder="예: 4900 또는 29000" />
+          </label>
+          <label class="field">메모 / 미자립교회 사유
+            <input name="grantReason" placeholder="사유 또는 영수증 메모 (선택)" />
+          </label>
+        `;
+        syncAmountLock();
+      }
+
+      window.selectIssueTab = (code) => {
+        activeIssueCode = code;
+        renderIssueTabs();
+      };
+
+      window.syncAmountLock = () => {
+        const plan = document.getElementById('issuePlanSelect')?.value;
+        const amt = document.getElementById('issueAmountInput');
+        if (!amt) return;
+        const isFree = plan === 'TRIAL_60D' || plan === 'PERPETUAL_GRANT';
+        amt.disabled = isFree;
+        if (isFree) amt.value = '0';
+      };
 
       function statusBadge(s) {
         const map = {
@@ -193,21 +490,35 @@
         return `<span class="badge ${cls}">${label}</span>`;
       }
 
+      function isPermanent(plan) {
+        return plan === 'PERPETUAL_GRANT' || plan === 'LIFETIME_STORE' || plan === 'FREE_FOREVER';
+      }
+
       async function refresh() {
-        const [{ summary, r2Configured }, { items }] = await Promise.all([
+        const [{ summary, r2Configured }, { items }, paymentsRes, auditsRes] = await Promise.all([
           api('/api/admin/dashboard'),
           api(`/api/admin/licenses?product=${encodeURIComponent(document.getElementById('filterProduct').value)}&q=${encodeURIComponent(document.getElementById('filterSearch').value)}`),
+          api('/api/admin/payments'),
+          api('/api/admin/audit-logs'),
         ]);
 
+        const badge = document.getElementById('unpublishedBadge');
+        if (summary.unpublishedCount > 0) {
+          badge.textContent = `미발행 ${summary.unpublishedCount}건`;
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+
         document.getElementById('kpiGrid').innerHTML = `
-          <div class="card"><div class="muted">전체 / 활성 라이센스</div><div class="kpi">${summary.totalLicenses} / ${summary.activeCount}</div><div class="muted">체험 ${summary.trialCount} · 영구 ${summary.perpetualCount}</div></div>
+          <div class="card"><div class="muted">전체 / 활성 라이센스</div><div class="kpi">${summary.totalLicenses} / ${summary.activeCount}</div><div class="muted">체험 ${summary.trialCount} · 영구(스토어/지원) ${summary.perpetualCount}</div></div>
           <div class="card"><div class="muted">14일 내 만료 임박</div><div class="kpi">${summary.expiringSoonCount}건</div><div class="muted">만료·정지 ${summary.suspendedOrExpiredCount}건</div></div>
-          <div class="card"><div class="muted">이번 달 확인 입금액</div><div class="kpi">₩${summary.monthlyRevenueKrw.toLocaleString()}</div><div class="muted">${summary.monthlyPaymentCount}건 (PG 확장 스키마)</div></div>
-          <div class="card"><div class="muted">Ed25519 키 & Edge</div><div class="kpi" style="font-size:15px; font-family:monospace;">${summary.keyKid}</div><div class="muted">${r2Configured ? 'Cloudflare R2 연동됨' : '로컬 스냅샷 모드 (.env R2 설정 가능)'}</div></div>
+          <div class="card"><div class="muted">이번 달 확인 입금·매출</div><div class="kpi">₩${summary.monthlyRevenueKrw.toLocaleString()}</div><div class="muted">${summary.monthlyPaymentCount}건 (수동 · 스토어 · PG 호환)</div></div>
+          <div class="card"><div class="muted">Ed25519 키 & Edge 상태</div><div class="kpi" style="font-size:15px; font-family:monospace;">${summary.keyKid}</div><div class="muted">${r2Configured ? 'Cloudflare R2 연결됨' : '로컬 스냅샷 모드 (.env R2 입력 가능)'}</div></div>
         `;
 
         document.getElementById('licenseRows').innerHTML = items.length === 0
-          ? '<tr><td colspan="6" class="muted">등록된 라이센스가 없습니다. 위 폼에서 첫 라이센스를 발급해 보세요.</td></tr>'
+          ? '<tr><td colspan="6" class="muted">등록된 라이센스가 없습니다. 위 제품 탭에서 첫 라이센스를 발급해 보세요.</td></tr>'
           : items.map((row) => `
             <tr>
               <td><code>${row.license_key}</code><div class="muted">v${row.version}</div></td>
@@ -217,46 +528,96 @@
               <td>${row.expires_at ? row.expires_at.slice(0, 10) : '영구 (만료없음)'}</td>
               <td>
                 <div class="row" style="justify-content:flex-start; gap:6px;">
-                  <button type="button" class="sm" onclick="extendLic(${row.license_id}, 'MONTH')">+1개월</button>
-                  <button type="button" class="sm" onclick="extendLic(${row.license_id}, 'YEAR')">+1년</button>
-                  <button type="button" class="sm" onclick="copyToken(${row.license_id})">서명토큰</button>
-                  <button type="button" class="sm" onclick="toggleSuspend(${row.license_id}, ${row.effective_status === 'SUSPENDED'})">
+                  ${!isPermanent(row.plan_type) ? `<button type="button" class="sm" onclick="openExtendModal(${row.license_id}, '${row.license_key}', '${row.tenant_name.replace(/'/g, '')}')">연장</button>` : ''}
+                  <button type="button" class="sm" onclick="copyToken(${row.license_id})">토큰복사</button>
+                  <button type="button" class="sm" onclick="downloadLicFile(${row.license_id})">.lic.json</button>
+                  <button type="button" class="sm ${row.effective_status === 'SUSPENDED' ? '' : 'danger'}" onclick="openSuspendModal(${row.license_id}, '${row.license_key}', ${row.effective_status === 'SUSPENDED'})">
                     ${row.effective_status === 'SUSPENDED' ? '재활성' : '정지'}
                   </button>
                 </div>
               </td>
             </tr>
           `).join('');
+
+        document.getElementById('paymentRows').innerHTML = paymentsRes.items.length === 0
+          ? '<tr><td colspan="6" class="muted">기록된 입금·결제 내역이 없습니다.</td></tr>'
+          : paymentsRes.items.map((p) => `
+            <tr>
+              <td class="muted">${p.paid_at.replace('T', ' ').slice(0, 16)}</td>
+              <td><code>${p.license_key}</code></td>
+              <td><strong>${p.product_code}</strong> · ${p.tenant_name}</td>
+              <td><strong>${p.billing_provider}</strong><div class="muted">${p.payment_method}</div></td>
+              <td><strong>₩${Number(p.amount_krw).toLocaleString()}</strong><div class="muted">${p.period_count} ${p.period_unit}</div></td>
+              <td class="muted">${p.external_payment_id ? `<code>${p.external_payment_id}</code> ` : ''}${p.receipt_memo || '-'}</td>
+            </tr>
+          `).join('');
+
+        document.getElementById('auditRows').innerHTML = auditsRes.items.length === 0
+          ? '<tr><td colspan="4" class="muted">감사 로그가 없습니다.</td></tr>'
+          : auditsRes.items.map((a) => `
+            <tr>
+              <td class="muted">${a.acted_at.replace('T', ' ').slice(0, 19)}</td>
+              <td><span class="badge badge-trial">${a.action_type}</span></td>
+              <td>${a.license_id ?? '-'}</td>
+              <td class="muted">${a.reason || '-'}</td>
+            </tr>
+          `).join('');
       }
 
-      window.extendLic = async (id, unit) => {
-        const amount = prompt(`${unit === 'YEAR' ? '1년' : '1개월'} 연장 입금액(원, 무료면 0):`, '0');
-        if (amount === null) return;
-        try {
-          await api(`/api/admin/licenses/${id}/extend`, {
-            method: 'POST',
-            body: JSON.stringify({ periodUnit: unit, periodCount: 1, amountKrw: Number(amount) || 0 }),
-          });
-          showToast('기간이 연장되었습니다. Edge 발행을 누르면 외부에 즉시 반영됩니다.');
-          refresh();
-        } catch (e) { showToast(e.message); }
+      window.openExtendModal = (id, key, name) => {
+        const f = document.getElementById('extendForm');
+        f.reset();
+        f.licenseId.value = id;
+        f.payerName.value = name;
+        document.getElementById('extendTargetLabel').textContent = `${key} (${name})`;
+        document.getElementById('extendModal').classList.add('open');
       };
 
-      window.toggleSuspend = async (id, isSuspended) => {
-        const action = isSuspended ? 'reactivate' : 'suspend';
-        if (!confirm(isSuspended ? '이 라이센스를 다시 활성화할까요?' : '이 라이센스를 일시정지할까요?')) return;
-        try {
-          await api(`/api/admin/licenses/${id}/${action}`, { method: 'POST', body: JSON.stringify({}) });
-          showToast(isSuspended ? '재활성화 완료' : '일시정지 완료');
-          refresh();
-        } catch (e) { showToast(e.message); }
+      window.openSuspendModal = (id, key, isSuspended) => {
+        const f = document.getElementById('suspendForm');
+        f.reset();
+        f.licenseId.value = id;
+        f.action.value = isSuspended ? 'reactivate' : 'suspend';
+        document.getElementById('suspendModalTitle').textContent = isSuspended ? '라이센스 재활성화' : '라이센스 일시정지';
+        document.getElementById('suspendTargetLabel').textContent = `${key} 상태를 ${isSuspended ? '활성화' : '일시정지'}로 변경합니다.`;
+        const btn = document.getElementById('suspendSubmitBtn');
+        btn.textContent = isSuspended ? '재활성화 확정' : '일시정지 확정';
+        btn.className = isSuspended ? 'primary' : 'danger';
+        document.getElementById('suspendModal').classList.add('open');
       };
+
+      window.closeModals = () => {
+        document.getElementById('extendModal').classList.remove('open');
+        document.getElementById('suspendModal').classList.remove('open');
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModals();
+      });
+      ['extendModal', 'suspendModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModals();
+        });
+      });
 
       window.copyToken = async (id) => {
         try {
           const data = await api(`/api/admin/licenses/${id}/token`);
           await navigator.clipboard.writeText(data.token);
-          showToast(`Ed25519 서명 토큰(${data.licenseKey})이 클립보드에 복사되었습니다.`);
+          showToast(`Ed25519 서명 토큰(${data.licenseKey})을 클립보드에 복사했습니다.`);
+        } catch (e) { showToast(e.message); }
+      };
+
+      window.downloadLicFile = async (id) => {
+        try {
+          const data = await api(`/api/admin/licenses/${id}/token`);
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${data.licenseKey}.lic.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast(`${data.licenseKey}.lic.json 파일 다운로드 완료!`);
         } catch (e) { showToast(e.message); }
       };
 
@@ -266,8 +627,45 @@
         const body = Object.fromEntries(fd.entries());
         try {
           const { license } = await api('/api/admin/licenses', { method: 'POST', body: JSON.stringify(body) });
-          e.target.reset();
-          showToast(`발급 완료: ${license.license_key}`);
+          renderIssueTabs();
+          showToast(`발급 완료: ${license.license_key} (Edge 발행을 눌러 외부에 반영하세요)`);
+          refresh();
+        } catch (err) { showToast(err.message); }
+      });
+
+      document.getElementById('extendForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const body = Object.fromEntries(fd.entries());
+        try {
+          await api(`/api/admin/licenses/${body.licenseId}/extend`, {
+            method: 'POST',
+            body: JSON.stringify({
+              periodUnit: body.periodUnit,
+              periodCount: 1,
+              billingProvider: body.billingProvider,
+              amountKrw: Number(body.amountKrw) || 0,
+              payerName: body.payerName,
+              receiptMemo: body.receiptMemo,
+            }),
+          });
+          closeModals();
+          showToast('기간 연장 완료! Edge 발행을 누르면 외부에 즉시 반영됩니다.');
+          refresh();
+        } catch (err) { showToast(err.message); }
+      });
+
+      document.getElementById('suspendForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const body = Object.fromEntries(fd.entries());
+        try {
+          await api(`/api/admin/licenses/${body.licenseId}/${body.action}`, {
+            method: 'POST',
+            body: JSON.stringify({ reason: body.reason }),
+          });
+          closeModals();
+          showToast(body.action === 'suspend' ? '일시정지 완료' : '재활성화 완료');
           refresh();
         } catch (err) { showToast(err.message); }
       });
@@ -283,12 +681,24 @@
       document.getElementById('btnBackup').addEventListener('click', async () => {
         try {
           const r = await api('/api/admin/backup', { method: 'POST', body: JSON.stringify({}) });
-          showToast(`암호화 백업 완료 (${r.bytes} bytes)`);
+          showToast(`암호화 백업 완료 (${r.bytes.toLocaleString()} bytes)`);
         } catch (err) { showToast(err.message); }
+      });
+
+      document.querySelectorAll('[data-panel]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePanel = btn.dataset.panel;
+          document.querySelectorAll('[data-panel]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('panelLicenses').style.display = activePanel === 'licenses' ? 'block' : 'none';
+          document.getElementById('panelPayments').style.display = activePanel === 'payments' ? 'block' : 'none';
+          document.getElementById('panelAudits').style.display = activePanel === 'audits' ? 'block' : 'none';
+          document.getElementById('licenseFilters').style.display = activePanel === 'licenses' ? 'flex' : 'none';
+        });
       });
 
       document.getElementById('filterProduct').addEventListener('change', refresh);
       document.getElementById('filterSearch').addEventListener('input', refresh);
+      renderIssueTabs();
       refresh();
     </script>
   </body>

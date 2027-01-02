@@ -22,7 +22,12 @@ export function maskTenantName(name) {
 
 export function computeEffectiveStatus(row, now = new Date()) {
   if (row.status === 'SUSPENDED') return 'SUSPENDED';
-  if (row.plan_type === 'FREE_FOREVER' || row.plan_type === 'PERPETUAL_GRANT' || !row.expires_at) {
+  if (
+    row.plan_type === 'FREE_FOREVER' ||
+    row.plan_type === 'PERPETUAL_GRANT' ||
+    row.plan_type === 'LIFETIME_STORE' ||
+    !row.expires_at
+  ) {
     return 'ACTIVE';
   }
   const exp = new Date(row.expires_at);
@@ -149,8 +154,8 @@ export class LicenseHubStore {
       VALUES (?, ?, ?, ?, 1)
     `);
     const defaults = [
-      ['COUPLE_HUB', 'Couple Hub', 'FREE_FOREVER', 0],
-      ['GRIM_ILGI', '그림일기 (Grim-Ilgi)', 'FREE_FOREVER', 0],
+      ['COUPLE_HUB', 'Couple Hub', 'LIFETIME_STORE', 0],
+      ['GRIM_ILGI', '그림일기 (Grim-Ilgi)', 'LIFETIME_STORE', 0],
       ['DISCIPLE', 'Disciple', 'SUBSCRIPTION', 60],
       ['CAWOON', 'Cawoon (카운)', 'SUBSCRIPTION', 0],
       ['LATERITE', 'Laterite v1', 'CONTRACT', 0],
@@ -216,7 +221,11 @@ export class LicenseHubStore {
       expiresAt = addPeriod(now, 'MONTH', Number(input.periodCount) || 1).toISOString();
     } else if (planType === 'YEARLY') {
       expiresAt = addPeriod(now, 'YEAR', Number(input.periodCount) || 1).toISOString();
-    } else if (planType === 'PERPETUAL_GRANT' || planType === 'FREE_FOREVER') {
+    } else if (
+      planType === 'PERPETUAL_GRANT' ||
+      planType === 'LIFETIME_STORE' ||
+      planType === 'FREE_FOREVER'
+    ) {
       expiresAt = null;
     } else {
       throw new Error(`Unsupported planType: ${planType}`);
@@ -254,8 +263,24 @@ export class LicenseHubStore {
 
     const created = this.getLicenseById(result.lastInsertRowid);
 
-    // Record initial payment/grant entry when paid or perpetual grant
-    if (planType === 'MONTHLY' || planType === 'YEARLY' || planType === 'PERPETUAL_GRANT') {
+    // Record initial payment/grant entry when paid, store lifetime, or perpetual grant
+    if (
+      planType === 'MONTHLY' ||
+      planType === 'YEARLY' ||
+      planType === 'PERPETUAL_GRANT' ||
+      planType === 'LIFETIME_STORE'
+    ) {
+      const isGrant = planType === 'PERPETUAL_GRANT';
+      const isStoreLifetime = planType === 'LIFETIME_STORE';
+      const provider = isGrant
+        ? 'GRANT'
+        : String(input.billingProvider || (isStoreLifetime ? 'GOOGLE_PLAY' : 'MANUAL')).toUpperCase();
+      const method = isGrant
+        ? 'GRANT_FREE'
+        : String(input.paymentMethod || (isStoreLifetime ? 'STORE_PAID_APP' : 'BANK_TRANSFER')).toUpperCase();
+      const unit =
+        isGrant || isStoreLifetime ? 'PERPETUAL' : planType === 'YEARLY' ? 'YEAR' : 'MONTH';
+
       this.db
         .prepare(`
           INSERT INTO license_payments (
@@ -266,13 +291,13 @@ export class LicenseHubStore {
         `)
         .run(
           created.license_id,
-          planType === 'PERPETUAL_GRANT' ? 'GRANT' : String(input.billingProvider || 'MANUAL').toUpperCase(),
-          planType === 'PERPETUAL_GRANT' ? 'GRANT_FREE' : String(input.paymentMethod || 'BANK_TRANSFER').toUpperCase(),
+          provider,
+          method,
           'CONFIRMED',
           input.externalPaymentId || null,
           input.pgReceiptUrl || null,
-          planType === 'PERPETUAL_GRANT' ? 0 : Number(input.amountKrw) || 0,
-          planType === 'PERPETUAL_GRANT' ? 'PERPETUAL' : planType === 'YEARLY' ? 'YEAR' : 'MONTH',
+          isGrant ? 0 : Number(input.amountKrw) || 0,
+          unit,
           Number(input.periodCount) || 1,
           input.payerName || tenantName,
           grantReason || input.receiptMemo || null,
@@ -284,10 +309,16 @@ export class LicenseHubStore {
 
     this.#logAudit(
       created.license_id,
-      planType === 'PERPETUAL_GRANT' ? 'GRANT_PERPETUAL' : planType === 'TRIAL_60D' ? 'ISSUE_TRIAL' : 'ISSUE',
+      planType === 'PERPETUAL_GRANT'
+        ? 'GRANT_PERPETUAL'
+        : planType === 'LIFETIME_STORE'
+          ? 'ISSUE_LIFETIME_STORE'
+          : planType === 'TRIAL_60D'
+            ? 'ISSUE_TRIAL'
+            : 'ISSUE',
       null,
       created,
-      grantReason || `Issued ${planType}`
+      grantReason || input.receiptMemo || `Issued ${planType}`
     );
 
     return created;
@@ -512,11 +543,23 @@ export class LicenseHubStore {
       .prepare('SELECT * FROM publish_history ORDER BY publish_id DESC LIMIT 1')
       .get();
 
+    const unpublishedRow = lastPublish
+      ? this.db
+          .prepare(
+            "SELECT COUNT(*) AS cnt FROM license_audit_logs WHERE action_type != 'PUBLISH_EDGE' AND acted_at > ?"
+          )
+          .get(lastPublish.published_at)
+      : this.db
+          .prepare("SELECT COUNT(*) AS cnt FROM license_audit_logs WHERE action_type != 'PUBLISH_EDGE'")
+          .get();
+
     return {
       totalLicenses: all.length,
       activeCount: all.filter((l) => l.effective_status === 'ACTIVE').length,
       trialCount: all.filter((l) => l.effective_status === 'TRIAL').length,
-      perpetualCount: all.filter((l) => l.plan_type === 'PERPETUAL_GRANT').length,
+      perpetualCount: all.filter(
+        (l) => l.plan_type === 'PERPETUAL_GRANT' || l.plan_type === 'LIFETIME_STORE'
+      ).length,
       expiringSoonCount: all.filter(
         (l) => l.expires_at && new Date(l.expires_at) > now && new Date(l.expires_at) <= in14Days
       ).length,
@@ -525,6 +568,7 @@ export class LicenseHubStore {
       ).length,
       monthlyRevenueKrw: Number(revenueRow?.total_krw || 0),
       monthlyPaymentCount: Number(revenueRow?.payment_count || 0),
+      unpublishedCount: Number(unpublishedRow?.cnt || 0),
       keyKid: this.keyPair.kid,
       keyFingerprint: this.keyPair.fingerprint,
       lastPublish: lastPublish || null,

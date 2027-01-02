@@ -42,10 +42,11 @@ const PRODUCT_LABEL: Record<string, string> = {
 
 const PLAN_LABEL: Record<string, string> = {
   FREE_FOREVER: '완전 무료',
+  LIFETIME_STORE: '스토어 앱 구매 영구 라이센스',
   TRIAL_60D: '60일 무료 체험',
   MONTHLY: '월간 라이센스',
   YEARLY: '연간 라이센스',
-  PERPETUAL_GRANT: '미자립교회 영구 지원',
+  PERPETUAL_GRANT: '미자립교회 · 직접 영구 지원',
 };
 
 const STATUS_STYLE: Record<string, { label: string; cls: string }> = {
@@ -163,7 +164,8 @@ export function LicenseCheckPage() {
         </label>
         <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
           예시 형식: <code>DSC-2027-XXXXXX</code> (Disciple) · <code>CWN-2027-XXXXXX</code>{' '}
-          (Cawoon) · <code>LTR-2027-XXXXXX</code> (Laterite)
+          (Cawoon) · <code>LTR-2027-XXXXXX</code> (Laterite) · <code>CPH/GRM-2027-XXXXXX</code>{' '}
+          (영구)
         </p>
 
         <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">

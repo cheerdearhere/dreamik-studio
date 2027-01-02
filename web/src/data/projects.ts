@@ -86,8 +86,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
     liveUrl: 'https://couple.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4433c260931881deb556d9071fff07cd',
     platforms: ['Web (PWA)', 'Android (API 36)'],
-    pricingLabel: '완전 무료',
-    pricingDetail: '영구 무료 제공 · 모든 기능 제한 없이 이용 가능',
+    pricingLabel: '웹 무료 · 앱 구매 영구',
+    pricingDetail: '웹(PWA) 무료 이용 · 스토어 유료 앱 구매 시 커플 2인 영구 라이센스 자동 연동',
     oauthSummary: 'Google · 카카오 · 네이버 소셜 로그인(이메일·프로필 식별 정보만 사용)',
     highlights: [
       'Dreamik DIG v1.0 디자인 시스템 · Google/카카오/네이버 멀티 소셜 로그인 & 6자리 초대 코드',
@@ -247,8 +247,8 @@ export const LIVE_PROJECTS: LiveProject[] = [
     liveUrl: 'https://diary.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4453c26093188135b91fddd8df9aa16c',
     platforms: ['Web (PWA)', 'Android Compose · iOS SwiftUI'],
-    pricingLabel: '완전 무료',
-    pricingDetail: '서버 보관 비용 0원 구조(본인 Google Drive 저장) · 완전 무료',
+    pricingLabel: '웹 무료 · 앱 구매 영구',
+    pricingDetail: '웹(PWA) 무료 이용(본인 Google Drive 저장) · 스토어 유료 앱 구매 시 영구 라이센스 연동',
     oauthSummary: 'Google Identity Services + Google Drive 앱 전용 공간(drive.appdata)만 접근',
     highlights: [
       'Dreamik DIG v1.0 적용 · Google Drive(appDataFolder v2) + IndexedDB 주제별 멀티 사진첩 탭',
@@ -477,6 +477,11 @@ export const COMMON_FAQS: FaqItem[] = [
     question: '회원 탈퇴 시 내 데이터는 어떻게 처리되나요?',
     answer:
       'Couple Hub와 Disciple은 앱 내 설정 화면에서 2단계 확인 후 즉시 회원 탈퇴 및 연관 토큰 정리를 지원합니다. 그림일기는 사용자 본인 Google Drive에만 저장되므로 직접 관리·삭제할 수 있습니다.',
+  },
+  {
+    question: 'Couple Hub와 그림일기의 앱 구매 영구 라이센스는 어떻게 연동되나요?',
+    answer:
+      'Google Play 또는 App Store에서 유료 앱(또는 일회성 인앱 결제)을 구매하면 구매 영수증을 통해 영구 라이센스(LIFETIME)가 연동됩니다. 특히 Couple Hub는 커플 중 1명만 구매해도 두 사람 모두 영구 혜택이 적용되도록 설계하고 있습니다.',
   },
   {
     question: 'Disciple 라이센스 및 미자립교회 영구 지원은 어떻게 운영되나요?',

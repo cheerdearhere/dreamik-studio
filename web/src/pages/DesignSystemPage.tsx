@@ -314,7 +314,7 @@ export function DesignSystemPage() {
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            7 / 7 항목 적용 완료
+            전 운영 서비스 5종 (포털 + 4개 앱) 적용 완료
           </span>
         </div>
 

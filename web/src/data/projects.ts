@@ -78,10 +78,10 @@ export const LIVE_PROJECTS: LiveProject[] = [
     pricingDetail: '영구 무료 제공 · 모든 기능 제한 없이 이용 가능',
     oauthSummary: 'Google · 카카오 · 네이버 소셜 로그인(이메일·프로필 식별 정보만 사용)',
     highlights: [
-      'Google · 카카오 · 네이버 멀티 소셜 로그인 & 6자리 초대 코드 커플 연결',
-      '공동 할 일, 연간 12개 버킷리스트, 카카오 지도 연동 캘린더 & 지역 추천',
-      'Cloudflare R2 기반 하루 한 장 대표 사진 앨범 & 6개월 가계부 추이·카테고리 차트',
-      '개인별 맞춤 테마(7종 + HEX), 홈 위젯 투명도, 손글씨·고딕 글씨체 선택',
+      'Dreamik DIG v1.0 디자인 시스템 · Google/카카오/네이버 멀티 소셜 로그인 & 6자리 초대 코드',
+      '공동 할 일(빠른 미루기 모달), 연간 12 버킷리스트, 커플 기념일 자동 캘린더·카카오 장소 검색',
+      'Cloudflare R2 하루 1장 앨범 & 복수 항목 자동 합산 가계부·내역 수정·6개월 추이 차트',
+      '개인별 맞춤 테마(7종 + HEX), 홈 위젯 투명도, 손글씨·고딕 글씨체 & Android v2.0+ 네이티브',
     ],
     guideSections: [
       {
@@ -96,9 +96,9 @@ export const LIVE_PROJECTS: LiveProject[] = [
         heading: '핵심 메뉴 활용 가이드',
         bullets: [
           '홈 대시보드: D-Day, 다가오는 일정, 남은 할 일, 버킷리스트 달성률을 한눈에 보고 항목 클릭으로 바로 이동합니다.',
-          '할 일 & 연간 12 버킷리스트: 담당자 지정과 연간 목표 달성을 함께 체크합니다.',
-          '커플 캘린더: 카카오 장소 검색·지도 선택기, 기간 일정(시작~종료일), 지역별 데이트 추천을 지원합니다.',
-          '하루 한 장 앨범 & 가계부: 대표 사진 자동 리사이징 보관과 고정비 일괄 반영·6개월 추이/카테고리 차트를 제공합니다.',
+          '할 일 & 연간 12 버킷리스트: 담당자 지정, 마감일 빠른 미루기 모달, 연간 목표 달성을 함께 체크합니다.',
+          '커플 캘린더: 기념일 자동 등록·하이라이트, 카카오 장소 검색·지도 선택기, 기간 일정(시작~종료일), 지역별 데이트 추천을 지원합니다.',
+          '하루 한 장 앨범 & 가계부: 대표 사진 자동 리사이징 보관과 복수 항목 자동 합산 입력·내역 수정·고정비 일괄 반영·6개월 추이/카테고리 차트를 제공합니다.',
           '설정(일반 · 스타일 · 커플): 내 화면·위젯에만 적용되는 테마·투명도·글씨체 설정과 2단계 확인 회원 탈퇴를 지원합니다.',
         ],
       },
@@ -159,10 +159,10 @@ export const LIVE_PROJECTS: LiveProject[] = [
     pricingDetail: '신규 60일 무료 후 교회/부서 단위 월·년 연장 (미자립교회 영구 라이센스 지원 예정)',
     oauthSummary: 'Google 단일 로그인(이메일·프로필 식별 정보 사용, 부서 승인제 운영)',
     highlights: [
-      '교회 → 부서 → 소그룹 3단계 멀티테넌트 격리 & 호칭(목장/셀/교구/장) 자유 커스터마이징',
-      '부서 올해의 표어·말씀 배너, 개인 기도·말씀 문구, 개역개정/새번역 성경 연동',
-      '주간 예배 출석 체크·통계, 교회 교적부(심방 타임라인), 리더만(SHEPHERD_ONLY) 기도제목 절대 격리',
-      '모바일 원핸드 UX + iPad/PC 좌측 사이드바 사역 워크스페이스 동시 지원',
+      'Dreamik DIG v1.0 라이트·다크 모드 & 교회→부서→소그룹 3단계 멀티테넌트 격리(호칭 자유 설정)',
+      '카카오 채널 주보·공지 자동 가져오기, 스마트 장소 입력(최근 칩 · 네이버/카카오 링크 파싱)',
+      '소그룹·부서 전체 일정 색상 구분(바이올렛/앰버), 주간 예배 출석·통계, 교회 교적부 & 리더만 기도제목 격리',
+      '모바일 원핸드 UX + iPad/PC 좌측 사이드바 워크스페이스 + Android v3.0.0 네이티브 동기화',
     ],
     guideSections: [
       {
@@ -191,7 +191,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     },
     accessSteps: {
       web: '웹 주소로 접속하거나 부서 전용 초대 링크로 들어가 Google 로그인 후 소속 교회·부서를 선택합니다.',
-      android: 'Disciple Android 앱(v2.3.0+) 설치 또는 Chrome 앱 설치(PWA)로 이용합니다.',
+      android: 'Disciple Android 앱(v3.0.0 · 다크모드/DIG 동기화) 설치 또는 Chrome 앱 설치(PWA)로 이용합니다.',
       ios: 'iPad/iPhone Safari에서 "홈 화면에 추가" 시 대화면 사역 워크스페이스로 쾌적하게 동작합니다.',
     },
     screenshots: [
@@ -234,15 +234,15 @@ export const LIVE_PROJECTS: LiveProject[] = [
     badgeText: 'text-violet-700 dark:text-violet-300',
     liveUrl: 'https://diary.dreamik.dev',
     notionGuideUrl: 'https://app.notion.com/p/4453c26093188135b91fddd8df9aa16c',
-    platforms: ['Web (PWA)', 'Mobile · PC 설치 지원'],
+    platforms: ['Web (PWA)', 'Android Compose · iOS SwiftUI'],
     pricingLabel: '완전 무료',
     pricingDetail: '서버 보관 비용 0원 구조(본인 Google Drive 저장) · 완전 무료',
     oauthSummary: 'Google Identity Services + Google Drive 앱 전용 공간(drive.appdata)만 접근',
     highlights: [
-      '개인 Google Drive(appDataFolder v2) + IndexedDB 저장 & 주제별 멀티 사진첩 탭(독립 달력·자동 이관)',
-      '주간 7일 펼침 · 월간 1:1 정사각형 달력/그림 앨범 · 연간 365칸 화첩 & 헤더 연도·월 빠른 이동 드롭다운',
-      '주간·월간·연간 양식별 A4 PDF 실시간 미리보기 및 사진첩 이름 자동 반영 원클릭 다운로드',
-      '무료 한글 손글씨 폰트 8종, 7종 감성 테마·전체 배경색 연동·커스텀 배경색 HEX 피커, 8개 국어(아랍어 RTL 포함)',
+      'Dreamik DIG v1.0 적용 · Google Drive(appDataFolder v2) + IndexedDB 주제별 멀티 사진첩 탭',
+      '주간 7일 펼침 · 월간 1:1 정사각형 달력/그림 앨범 · 연간 365칸 화첩 & 헤더 연도·월 빠른 이동',
+      '일간 즉석 폴라로이드 비율 · 주간/월간 A4 PDF · 연간 초고해상도 A2 포스터(2960×4186) 출력',
+      '무료 한글 폰트 8종, 7종 테마·전체 배경색 연동·커스텀 배경색 HEX 피커, 8개 국어(RTL 포함)',
     ],
     guideSections: [
       {
@@ -337,10 +337,10 @@ export const LIVE_PROJECTS: LiveProject[] = [
     pricingDetail: '일반 회원 · 관리자 원클릭 체험 로그인 및 쿠폰 테스트 지원',
     oauthSummary: '이메일/JWT 로그인 + 원클릭 데모 체험(OAuth2 환경변수 확장 지원)',
     highlights: [
+      'Dreamik DIG v1.0 디자인 시스템 · 라이트/다크 모드 · WCAG AA 접근성 및 XSS 보안 새니타이저 적용',
       '히어로 배너 · NEW/BEST · 카테고리 서브필터 · DB 연동 에디토리얼 룩북',
       '옵션 선택 · 장바구니 · 할인 쿠폰(ZEN10 / ZEN5000) · 원자적 재고 차감 주문',
-      '관리자 콘솔: KPI 대시보드, 상품·주문·룩북 관리, JSON/CSV/PDF 내보내기',
-      'Chart.js 4종 통계 차트 & DB 기반 영속 이미지 업로드 스토리지',
+      '관리자 콘솔: KPI 대시보드, 상품·주문·룩북 관리, Chart.js 4종 통계 & JSON/CSV/PDF 내보내기',
     ],
     guideSections: [
       {
